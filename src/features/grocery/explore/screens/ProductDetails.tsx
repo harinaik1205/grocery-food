@@ -1,6 +1,7 @@
 import {
   ActivityIndicator,
   Alert,
+  Animated,
   Button,
   Image,
   Platform,
@@ -13,7 +14,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import React, { Suspense, useEffect, useState } from 'react';
+import React, { Suspense, useEffect, useRef, useState } from 'react';
 
 import {
   SafeAreaView,
@@ -25,10 +26,13 @@ import Feather from '@react-native-vector-icons/feather';
 import UniversalAdd from '../components/UniversalAdd';
 import { screenWidth } from '../../../../shared/utils/scaling';
 import { screenHeight } from '../components/ProductItem';
-import CategoryProducts from '../components/CategoryProducts';
+import { FONTS } from '../../../../shared/utils/constants';
 
-// const CategoryProducts = React.lazy(() => import('./CategoryProducts'));
+const CategoryProducts = React.lazy(
+  () => import('../components/CategoryProducts'),
+);
 
+const HEADER_ANIMATION_DISTANCE = 100;
 export interface ProductType {
   _id: string;
   name: string;
@@ -49,7 +53,31 @@ const ProductDetails = ({ route }: any) => {
   const [product, setProduct] = useState<ProductType>();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [result, setResult] = useState('');
+
+  const scrollY = useRef(new Animated.Value(0)).current;
+
+  const handleBackgroundColor = scrollY.interpolate({
+    inputRange: [0, HEADER_ANIMATION_DISTANCE],
+    outputRange: ['rgba(255,255,255,0)', 'rgba(255,255,255,1)'],
+    extrapolate: 'clamp',
+  });
+
+  const headerBorderColor = scrollY.interpolate({
+    inputRange: [0, HEADER_ANIMATION_DISTANCE],
+    outputRange: ['#f5f6fb10', '#f5f6fb'], // #D9CEC5
+    extrapolate: 'clamp',
+  });
+
+  const headerTitleOpacity = scrollY.interpolate({
+    inputRange: [HEADER_ANIMATION_DISTANCE / 2, HEADER_ANIMATION_DISTANCE],
+    outputRange: [0, 1],
+    extrapolate: 'clamp',
+  });
+
+  const onScroll = Animated.event(
+    [{ nativeEvent: { contentOffset: { y: scrollY } } }],
+    { useNativeDriver: true },
+  );
 
   useEffect(() => {
     fetchProductById();
@@ -89,30 +117,57 @@ const ProductDetails = ({ route }: any) => {
     <View style={{ flex: 1, backgroundColor: '#f5f6fb' }}>
       <StatusBar barStyle="dark-content" />
 
+      {/* header */}
+      <Animated.View
+        style={[
+          styles.header,
+          {
+            paddingTop: insets.top + 10,
+            backgroundColor: handleBackgroundColor,
+            borderBottomWidth: 1,
+            borderBottomColor: headerBorderColor,
+          },
+        ]}
+      >
+        <View style={styles.flexRowGap}>
+          <View style={styles.iconContainer}>
+            <Feather name="chevron-left" size={20} />
+          </View>
+
+          <Animated.Text
+            numberOfLines={1}
+            style={{
+              fontWeight: '600',
+              fontSize: 16,
+              opacity: headerTitleOpacity,
+            }}
+          >
+            {product?.name}
+          </Animated.Text>
+        </View>
+
+        <View style={styles.headerRight}>
+          <View style={styles.iconContainer}>
+            <Feather name="heart" size={20} />
+          </View>
+          <TouchableOpacity style={styles.iconContainer}>
+            <Feather name="share" size={20} />
+          </TouchableOpacity>
+        </View>
+      </Animated.View>
+
       {/* content */}
-      <ScrollView
+      <Animated.ScrollView
         style={{ flex: 1 }}
         contentContainerStyle={{
           paddingBottom: 70,
         }}
         showsVerticalScrollIndicator={false}
+        onScroll={onScroll}
+        scrollEventThrottle={16}
       >
         <View style={styles.imgContainer}>
           <Image source={{ uri: product?.image }} style={styles.img} />
-          {/* header */}
-          <View style={[styles.header, { paddingTop: insets.top + 10 }]}>
-            <View style={styles.iconContainer}>
-              <Feather name="chevron-left" size={20} />
-            </View>
-            <View style={styles.headerRight}>
-              <View style={styles.iconContainer}>
-                <Feather name="heart" size={20} />
-              </View>
-              <TouchableOpacity style={styles.iconContainer}>
-                <Feather name="share" size={20} />
-              </TouchableOpacity>
-            </View>
-          </View>
         </View>
 
         <View style={{ padding: 10 }}>
@@ -160,16 +215,15 @@ const ProductDetails = ({ route }: any) => {
           {/* seperate component for top products in this category can be added here, which will be lazy loaded. This will improve the performance of the ProductDetails screen by loading this section only when needed. */}
           <CategoryProducts categoryId={product?.category?._id} />
         </Suspense>
-      </ScrollView>
+      </Animated.ScrollView>
 
       {/* action button */}
       <View
         style={[
           styles.actionBtnContainer,
           {
-            paddingBottom: insets.bottom,
-            paddingLeft: insets.left + 10,
-            paddingRight: insets.right + 10,
+            paddingBottom: insets.bottom + 10,
+            paddingHorizontal: insets.left + insets.right + 10,
           },
         ]}
       >
@@ -309,7 +363,7 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     zIndex: 99,
-    // backgroundColor: '#fff',
+    paddingBottom: 10,
   },
   headerRight: {
     flexDirection: 'row',

@@ -41,7 +41,6 @@ const GroceryHomeScreen = () => {
 
   const onScroll = useAnimatedScrollHandler(e => {
     scrollY.value = e.contentOffset.y;
-    console.log(e.contentOffset.y);
   });
 
   const user = mmkvStorage.getItem('user')!;
