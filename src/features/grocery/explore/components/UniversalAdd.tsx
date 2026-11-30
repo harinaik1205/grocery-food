@@ -4,6 +4,11 @@ import React, { FC } from 'react';
 import Icon from '@react-native-vector-icons/feather';
 import { GROCERY_COLOR_THEM } from '../../../../shared/utils/theme';
 import { FONTS } from '../../../../shared/utils/constants';
+import { useAppDispatch, useAppSelector } from '../../../../store/hooks';
+import {
+  addToCart,
+  removeFromCart,
+} from '../../../../store/slices/groceryCartSlice';
 interface Props {
   item: any;
   title?: string;
@@ -11,9 +16,19 @@ interface Props {
 }
 
 const UniversalAdd: FC<Props> = ({ item, title, variant = 'default' }) => {
-  //   const count = useCartStore(state => state.getItemCount(item?._id));
-  //   const { addItem, removeItem } = useCartStore();
-  const count = 0;
+  const items = useAppSelector(state => state.groceryCart.items);
+  const dispatch = useAppDispatch();
+
+  const count = items.find(cartItem => cartItem?._id === item?._id)?.count ?? 0;
+
+  const handleAddToCart = () => {
+    console.log('add to cart');
+    dispatch(addToCart(item));
+  };
+
+  const handleDecrement = () => {
+    dispatch(removeFromCart(item?._id));
+  };
 
   return (
     <View
@@ -31,7 +46,7 @@ const UniversalAdd: FC<Props> = ({ item, title, variant = 'default' }) => {
       ]}
     >
       {count === 0 ? (
-        <Pressable onPress={() => {}} style={styles.add}>
+        <Pressable onPress={handleAddToCart} style={styles.add}>
           <Text
             style={[
               styles.addText,
@@ -43,9 +58,7 @@ const UniversalAdd: FC<Props> = ({ item, title, variant = 'default' }) => {
         </Pressable>
       ) : (
         <View style={styles.counterContainer}>
-          <Pressable
-          //   onPress={() => removeItem(item._id)}
-          >
+          <Pressable onPress={handleDecrement}>
             <Icon name="minus" color={'#fff'} size={13} />
           </Pressable>
           <Text
@@ -55,9 +68,7 @@ const UniversalAdd: FC<Props> = ({ item, title, variant = 'default' }) => {
           >
             {count}
           </Text>
-          <Pressable
-          //   onPress={() => addItem(item)}
-          >
+          <Pressable onPress={handleAddToCart}>
             <Icon name="plus" color={'#fff'} size={13} />
           </Pressable>
         </View>
@@ -109,5 +120,7 @@ const styles = StyleSheet.create({
   },
   text: {
     color: '#fff',
+    fontSize: 13,
+    fontFamily: FONTS.semiBold,
   },
 });

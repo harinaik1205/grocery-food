@@ -6,6 +6,7 @@ import TabNavigation from './TabNavigation';
 import ProductCategories from '../../../features/grocery/explore/screens/ProductCategories';
 import { GROCERY_ROUTES } from './routes';
 import ProductDetails from '../../../features/grocery/explore/screens/ProductDetails';
+import GroceryCartScreen from '../../../features/grocery/cart/GroceryCartScreen';
 
 const Stack = createNativeStackNavigator();
 
@@ -28,6 +29,10 @@ const GroceryNavigation = () => {
       <Stack.Screen
         name={GROCERY_ROUTES.PRODUCT_DETAILS_SCREEN}
         component={ProductDetails}
+      />
+      <Stack.Screen
+        name={GROCERY_ROUTES.CART_SCREEN}
+        component={GroceryCartScreen}
       />
     </Stack.Navigator>
   );

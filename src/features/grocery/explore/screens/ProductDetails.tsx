@@ -29,7 +29,7 @@ import CategoryProducts from '../components/CategoryProducts';
 
 // const CategoryProducts = React.lazy(() => import('./CategoryProducts'));
 
-interface ProductType {
+export interface ProductType {
   _id: string;
   name: string;
   image: string;
