@@ -90,7 +90,13 @@ const ProductDetails = ({ route }: any) => {
       <StatusBar barStyle="dark-content" />
 
       {/* content */}
-      <ScrollView style={{ flex: 1 }} showsVerticalScrollIndicator={false}>
+      <ScrollView
+        style={{ flex: 1 }}
+        contentContainerStyle={{
+          paddingBottom: 70,
+        }}
+        showsVerticalScrollIndicator={false}
+      >
         <View style={styles.imgContainer}>
           <Image source={{ uri: product?.image }} style={styles.img} />
           {/* header */}

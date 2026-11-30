@@ -23,7 +23,7 @@ export type FloatingCartPillProps = {
 
 const CART_PILL_HIDDEN_ROUTES: string[] = [
   GROCERY_ROUTES.CART_SCREEN,
-  GROCERY_ROUTES.PRODUCT_DETAILS_SCREEN,
+  // GROCERY_ROUTES.PRODUCT_DETAILS_SCREEN,
 ];
 
 export default function FloatingCartPill({
@@ -38,6 +38,9 @@ export default function FloatingCartPill({
     return items?.reduce((acc, cur) => acc + (cur.count ?? 0) * cur.price, 0);
   }, [items]);
 
+  if (activeRoute === GROCERY_ROUTES.PRODUCT_DETAILS_SCREEN) {
+    bottomOffset = 55;
+  }
   if (
     hidden ||
     items.length === 0 ||

@@ -1,18 +1,228 @@
-import { StyleSheet, Text, View } from 'react-native';
-import React from 'react';
-import { useAppSelector } from '../../../../store/hooks';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import {
+  Alert,
+  Image,
+  Platform,
+  ScrollView,
+  // Share,
+  StatusBar,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from 'react-native';
+import React, { useMemo, useState } from 'react';
 
-const GroceryCartScreen = () => {
+import Feather from '@react-native-vector-icons/feather';
+
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { mmkvStorage } from '../../../../shared/utils/storage';
+import { useAppSelector } from '../../../../store/hooks';
+import { FONTS } from '../../../../shared/utils/constants';
+import CartItemList from '../components/CartItemList';
+import { GROCERY_COLOR_THEM } from '../../../../shared/utils/theme';
+import BillDetails from '../components/BillDetails';
+import ArrowButton from '../components/ArrowButton';
+import { hocStyles } from '../../../../shared/utils/styles';
+
+const ProductOrder = () => {
+  const cart = useAppSelector(state => state.groceryCart.items);
+  const user = mmkvStorage.getItem('user');
   const insets = useSafeAreaInsets();
-  const items = useAppSelector(state => state.groceryCart.items);
+
+  const [loading, setLoading] = useState<boolean>(false);
+
+  const totalPrice = useMemo(() => {
+    return cart?.reduce((acc, cur) => acc + (cur.count ?? 0) * cur.price, 0);
+  }, [cart]);
+
   return (
-    <View style={{ flex: 1, paddingTop: insets.top }}>
-      <Text>GroceryCartScreen {items.length}</Text>
+    <View style={styles.container}>
+      <StatusBar barStyle="dark-content" />
+      {/* <CustomHeader title="Checkout" /> */}
+      {/* header */}
+      <View
+        style={[
+          styles.flexRowBetween,
+          styles.headerContainer,
+          { paddingTop: insets.top, borderRadius: 0 },
+        ]}
+      >
+        <View style={styles.flexRow}>
+          <View style={styles.iconContainer}>
+            <Feather name="chevron-left" size={20} />
+          </View>
+          <Text style={{ fontFamily: FONTS.semiBold }}>Checkout</Text>
+        </View>
+        <View style={styles.flexRow}>
+          <View style={styles.iconContainer}>
+            <Feather name="search" size={20} />
+          </View>
+          <TouchableOpacity style={styles.iconContainer}>
+            <Feather name="share" size={20} />
+          </TouchableOpacity>
+        </View>
+      </View>
+      {/* <Text>{JSON.stringify(cart[0].item?.image)}</Text> */}
+      <ScrollView contentContainerStyle={styles.scrollContainer}>
+        <CartItemList />
+
+        <View style={styles.flexRowBetween}>
+          <View style={styles.flexRow}>
+            <Image
+              source={require('../../../../assets/icons/coupon.png')}
+              style={{ width: 25, height: 25 }}
+            />
+            <Text style={{ fontFamily: FONTS.semiBold }}>Use Coupons</Text>
+          </View>
+          <Feather
+            name="chevron-right"
+            size={16}
+            color={GROCERY_COLOR_THEM.ink}
+          />
+        </View>
+
+        <BillDetails totalPrice={totalPrice} />
+        <View style={styles.flexRowBetween}>
+          <View>
+            <Text style={{ fontFamily: FONTS.semiBold }}>
+              Cancellation Policy
+            </Text>
+            <Text style={styles.cancelText}>
+              Orders cannot be cancelled once packed for delivery, in case of
+              unexpected delays, refund will be provided, if applicable
+            </Text>
+          </View>
+        </View>
+      </ScrollView>
+
+      <View style={hocStyles.cartContainer}>
+        <View style={styles.absoulteContainer}>
+          <View style={styles.addressContainer}>
+            <View style={styles.flexRow}>
+              <Image
+                source={require('../../../../assets/icons/home.png')}
+                style={{
+                  width: 20,
+                  height: 30,
+                }}
+              />
+              <View style={{ width: '75%' }}>
+                <Text style={{ fontFamily: FONTS.semiBold }}>
+                  Delivering to Home
+                </Text>
+                <Text numberOfLines={2} style={{ opacity: 0.6 }}>
+                  {/* {user?.address} */}
+                </Text>
+              </View>
+            </View>
+            <TouchableOpacity>
+              <Text
+                style={{
+                  color: GROCERY_COLOR_THEM.leaf,
+                  fontFamily: FONTS.semiBold,
+                }}
+              >
+                Change
+              </Text>
+            </TouchableOpacity>
+          </View>
+
+          <View style={styles.paymentGateway}>
+            <View style={{ width: '30%' }}>
+              <Text style={{ fontFamily: FONTS.regular }}>💸 PAY USING</Text>
+              <Text style={{ marginTop: 2, fontFamily: FONTS.regular }}>
+                Cash on Delivery
+              </Text>
+            </View>
+
+            <View style={{ width: '70%' }}>
+              <ArrowButton
+                loading={loading}
+                price={totalPrice}
+                title="Place Order"
+                onPress={() => {}}
+              />
+            </View>
+          </View>
+        </View>
+      </View>
     </View>
   );
 };
 
-export default GroceryCartScreen;
+export default ProductOrder;
 
-const styles = StyleSheet.create({});
+const styles = StyleSheet.create({
+  iconContainer: {
+    width: 40,
+    height: 40,
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderRadius: 20,
+    borderColor: GROCERY_COLOR_THEM.border,
+    backgroundColor: '#fff',
+    shadowOffset: { width: 1, height: 1 },
+    shadowOpacity: 0.6,
+    shadowRadius: 2,
+    shadowColor: GROCERY_COLOR_THEM.ink,
+    elevation: 2,
+  },
+  headerContainer: {
+    padding: 10,
+    backgroundColor: '#fff',
+    shadowColor: GROCERY_COLOR_THEM.ink,
+    shadowOffset: {
+      width: 0,
+      height: 1,
+    },
+    shadowOpacity: 0.6,
+    shadowRadius: 2,
+    elevation: 2,
+  },
+  container: {
+    flex: 1,
+    backgroundColor: '#fff',
+  },
+  scrollContainer: {
+    backgroundColor: '#f5f6fb',
+    padding: 10,
+    paddingBottom: 250,
+  },
+  flexRowBetween: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    backgroundColor: '#fff',
+    padding: 10,
+    borderRadius: 15,
+  },
+  flexRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+  },
+  cancelText: {
+    marginTop: 4,
+    opacity: 0.6,
+  },
+  paymentGateway: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingLeft: 14,
+    paddingTop: 10,
+  },
+  addressContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingHorizontal: 10,
+    paddingBottom: 10,
+    borderBottomWidth: 0.7,
+    borderColor: GROCERY_COLOR_THEM.border,
+  },
+  absoulteContainer: {
+    marginVertical: 15,
+    marginBottom: Platform.OS === 'ios' ? 30 : 10,
+  },
+});
