@@ -1,8 +1,12 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { ProductType } from '../../shared/types';
 
+export interface CartStateType extends ProductType {
+  count: number;
+}
+
 interface CartState {
-  items: ProductType[];
+  items: CartStateType[];
 }
 
 const initialState: CartState = {
@@ -21,7 +25,7 @@ const groceryCartSlice = createSlice({
         const updatedCart = [...state.items];
         updatedCart[existedItemIndex] = {
           ...updatedCart[existedItemIndex],
-          count: (updatedCart[existedItemIndex]?.count ?? 0) + 1,
+          count: updatedCart[existedItemIndex]?.count + 1,
         };
         state.items = updatedCart;
       } else {
@@ -32,15 +36,19 @@ const groceryCartSlice = createSlice({
       const existedItemIndex = state.items.findIndex(
         item => item._id === action.payload,
       );
-      const updatedCart = [...state.items];
-      if ((updatedCart[existedItemIndex]?.count ?? 0) >= 1) {
-        updatedCart[existedItemIndex] = {
-          ...updatedCart[existedItemIndex],
-          count: (updatedCart[existedItemIndex].count ?? 0) - 1,
-        };
+
+      if (existedItemIndex >= 0) {
+        const updatedCart = [...state.items];
+        const existingItem = updatedCart[existedItemIndex];
+        if (existingItem?.count > 1) {
+          updatedCart[existedItemIndex] = {
+            ...updatedCart[existedItemIndex],
+            count: updatedCart[existedItemIndex].count - 1,
+          };
+        } else {
+          updatedCart.splice(existedItemIndex, 1);
+        }
         state.items = updatedCart;
-      } else {
-        state.items = state.items.filter(item => item._id === action.payload);
       }
     },
     clearCart: state => {

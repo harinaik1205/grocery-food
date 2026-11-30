@@ -14,7 +14,7 @@ export interface ProductType {
   price: number;
   discountPrice: number;
   quantity: string;
-  count?: number;
+
   category: {
     _id: string;
     name: string;
