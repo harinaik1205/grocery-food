@@ -83,5 +83,16 @@
 		<string>PlusJakartaSans-Regular.ttf</string>
 		<string>PlusJakartaSans-SemiBold.ttf</string>
 	</array>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>com.groceryfood.zesta</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>zesta</string>
+			</array>
+		</dict>
+	</array>
 </dict>
 </plist>

@@ -8,11 +8,14 @@ import { GROCERY_ROUTES } from './routes';
 import ProductDetails from '../../../features/grocery/explore/screens/ProductDetails';
 import GroceryCartScreen from '../../../features/grocery/cart/screens/GroceryCartScreen';
 import FloatingCartPill from '../../../features/grocery/cart/components/FloatingCartPill';
+import { mmkvStorage } from '../../../shared/utils/storage';
+import { LoginScreen } from '../../../features/auth/screens';
 
 const Stack = createNativeStackNavigator();
 
 const GroceryNavigation = () => {
   const [activeRoute, setActiveRoute] = useState(GROCERY_ROUTES.GROCERY_TABS);
+  const user = mmkvStorage.getItem('user');
   return (
     <>
       <Stack.Navigator
@@ -36,6 +39,7 @@ const GroceryNavigation = () => {
           name={GROCERY_ROUTES.PRODUCT_DETAILS_SCREEN}
           component={ProductDetails}
         />
+
         <Stack.Screen
           name={GROCERY_ROUTES.CART_SCREEN}
           component={GroceryCartScreen}

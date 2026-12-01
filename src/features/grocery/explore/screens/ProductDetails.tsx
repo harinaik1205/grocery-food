@@ -50,6 +50,7 @@ export interface ProductType {
 
 const ProductDetails = ({ route }: any) => {
   const productId = route?.params?.productId;
+  console.log({ productId });
   const insets = useSafeAreaInsets();
   const [product, setProduct] = useState<ProductType>();
   const [loading, setLoading] = useState(false);

@@ -16,30 +16,6 @@ const SplashScreen = () => {
   const [userData, setUserData] = useState(() => {
     return mmkvStorage.getItem('user');
   });
-  const dispatch = useAppDispatch();
-
-  // useEffect(() => {
-  //   const subscriber = onAuthStateChanged(getAuth(), handleAuthStateChanged);
-  //   return subscriber;
-  // }, []);
-
-  // function handleAuthStateChanged(user: any) {
-  //   if (user) {
-  //     mmkvStorage.setItem('user', JSON.stringify(user));
-  //     setUserData(user);
-  //     // dispatch(setUser(JSON.parse(JSON.stringify(user))));
-  //     replace('vertical');
-  //     console.log('auth state changed');
-  //     // Some Android devices auto-retrieve the SMS code and complete sign-in
-  //     // without the user typing it. Hide the code UI and navigate away when
-  //     // this fires; entering the same code again will fail because it was used.
-  //   } else {
-  //     // setUserData(null);
-  //     // dispatch(setUser(null));
-  //     // resetAndNavigate('login');
-  //   }
-  // }
-
   const handleNavigation = () => {
     if (userData) {
       replace('vertical');

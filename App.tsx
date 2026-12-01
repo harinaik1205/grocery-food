@@ -13,18 +13,30 @@ import {
   useSafeAreaInsets,
 } from 'react-native-safe-area-context';
 import { RootStack } from './src/app/navigation';
-import {
-  navigationRef,
-  replace,
-  resetAndNavigate,
-} from './src/shared/utils/navigation';
+import { navigationRef, resetAndNavigate } from './src/shared/utils/navigation';
 import { Provider } from 'react-redux';
 import { store } from './src/store';
 import { mmkvStorage } from './src/shared/utils/storage';
 import { useEffect, useState } from 'react';
 import { getAuth, onAuthStateChanged } from '@react-native-firebase/auth';
 import AppWrapper from './src/shared/components/no-internet/AppWrapper';
-import NoInternet from './src/shared/components/no-internet/NoInternet';
+import { GROCERY_ROUTES } from './src/app/navigation/grocery/routes';
+
+const linking = {
+  prefixes: ['zesta://', 'https://grocery-delivery-app-deeplinking.vercel.app'],
+  config: {
+    screens: {
+      vertical: {
+        screens: {
+          [GROCERY_ROUTES.PRODUCT_DETAILS_SCREEN]: 'products/:productId',
+          [GROCERY_ROUTES.CART_SCREEN]: 'share=cart/:cartId',
+          [GROCERY_ROUTES.PRODUCT_CATEGORIES_SCREEN]:
+            'products/categories/:categoryId',
+        },
+      },
+    },
+  },
+};
 
 function App() {
   const isDarkMode = useColorScheme() === 'dark';
@@ -53,7 +65,7 @@ function App() {
 
   if (initializing) return null;
   return (
-    <NavigationContainer ref={navigationRef}>
+    <NavigationContainer ref={navigationRef} linking={linking}>
       <SafeAreaProvider>
         <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
         {/* <AppContent /> */}
