@@ -27,6 +27,7 @@ import UniversalAdd from '../components/UniversalAdd';
 import { screenWidth } from '../../../../shared/utils/scaling';
 import { screenHeight } from '../components/ProductItem';
 import { FONTS } from '../../../../shared/utils/constants';
+import { goBack } from '../../../../shared/utils/navigation';
 
 const CategoryProducts = React.lazy(
   () => import('../components/CategoryProducts'),
@@ -130,9 +131,9 @@ const ProductDetails = ({ route }: any) => {
         ]}
       >
         <View style={styles.flexRowGap}>
-          <View style={styles.iconContainer}>
+          <Pressable onPress={goBack} style={styles.iconContainer}>
             <Feather name="chevron-left" size={20} />
-          </View>
+          </Pressable>
 
           <Animated.Text
             numberOfLines={1}

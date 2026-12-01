@@ -2,6 +2,7 @@ import {
   Alert,
   Image,
   Platform,
+  Pressable,
   ScrollView,
   // Share,
   StatusBar,
@@ -23,6 +24,7 @@ import { GROCERY_COLOR_THEM } from '../../../../shared/utils/theme';
 import BillDetails from '../components/BillDetails';
 import ArrowButton from '../components/ArrowButton';
 import { hocStyles } from '../../../../shared/utils/styles';
+import { goBack } from '../../../../shared/utils/navigation';
 
 const ProductOrder = () => {
   const cart = useAppSelector(state => state.groceryCart.items);
@@ -48,9 +50,9 @@ const ProductOrder = () => {
         ]}
       >
         <View style={styles.flexRow}>
-          <View style={styles.iconContainer}>
+          <Pressable onPress={goBack} style={styles.iconContainer}>
             <Feather name="chevron-left" size={20} />
-          </View>
+          </Pressable>
           <Text style={{ fontFamily: FONTS.semiBold }}>Checkout</Text>
         </View>
         <View style={styles.flexRow}>

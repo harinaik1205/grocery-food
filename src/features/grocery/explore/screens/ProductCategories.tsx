@@ -22,6 +22,7 @@ import {
   getAllCategories,
   getProductsByCategoryId,
 } from '../services/productServices';
+import { goBack } from '../../../../shared/utils/navigation';
 
 const ProductCategories = () => {
   const [categories, setCategories] = React.useState<any[]>([]);
@@ -105,7 +106,7 @@ const Header = () => {
   return (
     <View style={[styles.header, { paddingTop: insets.top }]}>
       <View style={styles.flexRowBetweeen}>
-        <Pressable style={styles.iconContainer}>
+        <Pressable onPress={goBack} style={styles.iconContainer}>
           <Feather
             name="arrow-left"
             size={20}

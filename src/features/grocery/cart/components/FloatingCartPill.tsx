@@ -39,7 +39,7 @@ export default function FloatingCartPill({
   }, [items]);
 
   if (activeRoute === GROCERY_ROUTES.PRODUCT_DETAILS_SCREEN) {
-    bottomOffset = 55;
+    bottomOffset = 60;
   }
   if (
     hidden ||
