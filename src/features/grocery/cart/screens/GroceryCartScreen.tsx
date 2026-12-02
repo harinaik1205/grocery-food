@@ -25,6 +25,8 @@ import BillDetails from '../components/BillDetails';
 import ArrowButton from '../components/ArrowButton';
 import { hocStyles } from '../../../../shared/utils/styles';
 import { goBack } from '../../../../shared/utils/navigation';
+import { imageUrlToBase64 } from '../../../../shared/utils/helpers';
+import Share from 'react-native-share';
 
 const ProductOrder = () => {
   const cart = useAppSelector(state => state.groceryCart.items);
@@ -36,6 +38,20 @@ const ProductOrder = () => {
   const totalPrice = useMemo(() => {
     return cart?.reduce((acc, cur) => acc + (cur.count ?? 0) * cur.price, 0);
   }, [cart]);
+
+  const onShare = async () => {
+    try {
+      const base64Image = await imageUrlToBase64(cart[0]?.image!);
+      await Share.open({
+        title: 'Cart',
+        message: `Hi, check out my cart with ${cart.length} items and total price of ₹${totalPrice}. Please review and make the payment to place the order.\nhttps://grocery-delivery-app-deeplinking.vercel.app/share=cart/${cart[0]?._id}\n`,
+        url: base64Image,
+        useInternalStorage: true,
+      });
+    } catch (error) {
+      console.log(error);
+    }
+  };
 
   return (
     <View style={styles.container}>
@@ -59,7 +75,7 @@ const ProductOrder = () => {
           <View style={styles.iconContainer}>
             <Feather name="search" size={20} />
           </View>
-          <TouchableOpacity style={styles.iconContainer}>
+          <TouchableOpacity onPress={onShare} style={styles.iconContainer}>
             <Feather name="share" size={20} />
           </TouchableOpacity>
         </View>

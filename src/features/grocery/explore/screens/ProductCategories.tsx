@@ -23,6 +23,7 @@ import {
   getProductsByCategoryId,
 } from '../services/productServices';
 import { goBack } from '../../../../shared/utils/navigation';
+import Share from 'react-native-share';
 
 const ProductCategories = () => {
   const [categories, setCategories] = React.useState<any[]>([]);
@@ -70,10 +71,21 @@ const ProductCategories = () => {
     }
   };
 
+  const onShare = async () => {
+    try {
+      await Share.open({
+        message: `Check out ${selectedCategory?.name} and its products on Zesta\n`,
+        url: `https://grocery-delivery-app-deeplinking.vercel.app/products/categories/${selectedCategory?._id}`,
+      });
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
   // console.log(selectedCategory);
   return (
     <View style={{ flex: 1 }}>
-      <Header />
+      <Header onShare={onShare} />
       <View style={styles.content}>
         {categoriesLoading ? (
           <ActivityIndicator size={'small'} color={GROCERY_COLOR_THEM.brand} />
@@ -100,7 +112,7 @@ const ProductCategories = () => {
 
 export default ProductCategories;
 
-const Header = () => {
+const Header = ({ onShare }: { onShare: () => void }) => {
   const insets = useSafeAreaInsets();
 
   return (
@@ -117,7 +129,7 @@ const Header = () => {
           <Pressable style={styles.iconContainer}>
             <Feather name="search" size={20} color={GROCERY_COLOR_THEM.white} />
           </Pressable>
-          <Pressable style={styles.iconContainer}>
+          <Pressable onPress={onShare} style={styles.iconContainer}>
             <Feather name="share" size={20} color={GROCERY_COLOR_THEM.white} />
           </Pressable>
         </View>

@@ -7,7 +7,6 @@ import {
   Platform,
   Pressable,
   ScrollView,
-  // Share,
   StatusBar,
   StyleSheet,
   Text,
@@ -28,6 +27,8 @@ import { screenWidth } from '../../../../shared/utils/scaling';
 import { screenHeight } from '../components/ProductItem';
 import { FONTS } from '../../../../shared/utils/constants';
 import { goBack } from '../../../../shared/utils/navigation';
+import { imageUrlToBase64 } from '../../../../shared/utils/helpers';
+import Share from 'react-native-share';
 
 const CategoryProducts = React.lazy(
   () => import('../components/CategoryProducts'),
@@ -101,6 +102,21 @@ const ProductDetails = ({ route }: any) => {
     }
   };
 
+  const onShare = async () => {
+    try {
+      const base64Image = await imageUrlToBase64(product?.image!);
+      const shareReponse = await Share.open({
+        title: product?.name,
+        message: `Check out this product on Zesta - ${product?.name}\nhttps://grocery-delivery-app-deeplinking.vercel.app/products/${product?._id}\n`,
+        url: base64Image,
+        useInternalStorage: true,
+      });
+      console.log(shareReponse);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
   if (loading) {
     return (
       <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
@@ -115,6 +131,7 @@ const ProductDetails = ({ route }: any) => {
       </View>
     );
   }
+
   return (
     <View style={{ flex: 1, backgroundColor: '#f5f6fb' }}>
       <StatusBar barStyle="dark-content" />
@@ -152,7 +169,7 @@ const ProductDetails = ({ route }: any) => {
           <View style={styles.iconContainer}>
             <Feather name="heart" size={20} />
           </View>
-          <TouchableOpacity style={styles.iconContainer}>
+          <TouchableOpacity style={styles.iconContainer} onPress={onShare}>
             <Feather name="share" size={20} />
           </TouchableOpacity>
         </View>
