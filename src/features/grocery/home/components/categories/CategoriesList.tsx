@@ -49,7 +49,7 @@ const CategoriesList: FC<CategoriesListProps> = ({ categories, label }) => {
 function renderItem({ section, index }: { section: any; index: number }) {
   const numColumns = 4;
   if (index % numColumns !== 0) return null;
-  console.log('sec', section);
+
   // "numColumns" row wise ITEMS will be inserted into this Array
   const items = [];
 
@@ -61,7 +61,7 @@ function renderItem({ section, index }: { section: any; index: number }) {
 
     items.push(<CategoryItem category={section?.data?.[i]} />);
   }
-  console.log('it', items);
+
   return (
     <View
       key={index}

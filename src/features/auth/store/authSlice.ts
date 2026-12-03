@@ -1,33 +1,29 @@
-import { ConfirmationResult } from '@react-native-firebase/auth';
 import { createSlice } from '@reduxjs/toolkit';
 
 interface AuthStateType {
   user: any;
-  // confirmation: ConfirmationResult | null;
-  phoneNumber: string | null;
+  isLoggedIn: boolean;
 }
 
 const initialState: AuthStateType = {
   user: null,
-  // confirmation: null,
-  phoneNumber: null,
+  isLoggedIn: false,
 };
 
 const authSlice = createSlice({
   name: 'auth',
   initialState,
   reducers: {
-    // setConfirmation: (state, action) => {
-    //   state.confirmation = action.payload;
-    // },
-    setPhoneNumber: (state, action) => {
-      state.phoneNumber = action.payload;
-    },
     setUser: (state, action) => {
       state.user = action.payload;
+      state.isLoggedIn = true;
+    },
+    logout: state => {
+      state.user = null;
+      state.isLoggedIn = false;
     },
   },
 });
 
-export const { setPhoneNumber, setUser } = authSlice.actions;
+export const { setUser, logout } = authSlice.actions;
 export default authSlice.reducer;

@@ -1,39 +1,19 @@
-import {
-  Button,
-  ScrollView,
-  StatusBar,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
+import { Button, StatusBar, StyleSheet, Text, View } from 'react-native';
 import React, { useState } from 'react';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { mmkvStorage } from '../../../../shared/utils/storage';
-import Header from '../../../../shared/components/Header';
-import { getAuth, signOut } from '@react-native-firebase/auth';
 
-import {
-  navigate,
-  replace,
-  resetAndNavigate,
-} from '../../../../shared/utils/navigation';
+import { getAuth, signOut } from '@react-native-firebase/auth';
 
 import Animated, {
   useAnimatedScrollHandler,
   useSharedValue,
 } from 'react-native-reanimated';
 import AnimatedHeader from '../../../../shared/components/AnimatedHeader';
-import {
-  categories,
-  COLORS,
-  FONTS,
-  productsList,
-} from '../../../../shared/utils/constants';
+import { categories, COLORS, FONTS } from '../../../../shared/utils/constants';
 
-import Config from 'react-native-config';
 import CustomCarousel from '../../../../shared/components/carousel/CustomCarousel';
 import CategoriesList from '../components/categories/CategoriesList';
-import ProductsList from '../components/prodcuts/ProductsList';
+
+import { useAppSelector } from '../../../../store/hooks';
 
 const GroceryHomeScreen = () => {
   const scrollY = useSharedValue(0);
@@ -43,7 +23,7 @@ const GroceryHomeScreen = () => {
     scrollY.value = e.contentOffset.y;
   });
 
-  const user = mmkvStorage.getItem('user')!;
+  const user = useAppSelector(state => state.auth.user);
   const auth = getAuth();
   return (
     <View style={{ flex: 1 }}>
@@ -77,6 +57,7 @@ const GroceryHomeScreen = () => {
 
         {user && <Button title="Logout" onPress={() => signOut(auth)} />}
 
+        {user && <Text>{JSON.stringify(user)}</Text>}
         <View
           style={{
             backgroundColor: '#EDE3DB',

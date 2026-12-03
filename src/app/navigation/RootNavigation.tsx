@@ -5,6 +5,7 @@ import {
   SplashScreen,
 } from '../../features/auth/screens';
 import VerticalRouter from './VerticalRouter';
+import { useAppSelector } from '../../store/hooks';
 
 const Stack = createNativeStackNavigator();
 

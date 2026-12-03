@@ -1,37 +1,23 @@
 import { Image, StyleSheet, Text, View } from 'react-native';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import { COLORS } from '../../../shared/utils/constants';
-import {
-  navigate,
-  replace,
-  resetAndNavigate,
-} from '../../../shared/utils/navigation';
-import { getAuth, onAuthStateChanged } from '@react-native-firebase/auth';
-import { mmkvStorage } from '../../../shared/utils/storage';
-import { useAppDispatch } from '../../../store/hooks';
-import { setUser } from '../store/authSlice';
+import { replace, resetAndNavigate } from '../../../shared/utils/navigation';
+import { useAppSelector } from '../../../store/hooks';
 
 const SplashScreen = () => {
-  // let user = mmkvStorage.getItem('user');
-  const [userData, setUserData] = useState(() => {
-    return mmkvStorage.getItem('user');
-  });
-  const handleNavigation = () => {
-    if (userData) {
-      replace('vertical');
-    } else {
-      navigate('login');
-    }
-  };
+  const isLoggedIn = useAppSelector(state => state.auth.isLoggedIn);
 
   useEffect(() => {
     const timerId = setTimeout(() => {
-      handleNavigation();
+      if (isLoggedIn) {
+        resetAndNavigate('vertical');
+      } else {
+        resetAndNavigate('login');
+      }
     }, 1500);
 
     return () => clearTimeout(timerId);
-  }, [userData]);
-
+  }, []);
   return (
     <View style={styles.container}>
       <View style={styles.logoContainer}>

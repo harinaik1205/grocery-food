@@ -27,8 +27,7 @@ import {
   signInWithCredential,
   FacebookAuthProvider,
 } from '@react-native-firebase/auth';
-import { mmkvStorage } from '../../../shared/utils/storage';
-import { useAppDispatch } from '../../../store/hooks';
+
 import {
   GoogleOneTapSignIn,
   isNoSavedCredentialFoundResponse,

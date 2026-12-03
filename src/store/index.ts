@@ -1,17 +1,45 @@
 import { configureStore } from '@reduxjs/toolkit';
 
-import appReducer from './slices/appSlice';
-import authReducer from '../features/auth/store/authSlice';
-import groceryReducer from './slices/groceryCartSlice';
+import { rootReducer as appReducer } from '../store/rootReducer';
+import { reduxStorage } from '../shared/utils/storage';
+import {
+  FLUSH,
+  PAUSE,
+  PERSIST,
+  persistReducer,
+  persistStore,
+  PURGE,
+  REGISTER,
+  REHYDRATE,
+} from 'redux-persist';
+import { logout } from '../features/auth/store/authSlice';
+
+const persistConfig = {
+  key: 'root',
+  storage: reduxStorage,
+  whitelist: ['auth', 'groceryCart'],
+};
+
+const rootReducer: typeof appReducer = (state, action) => {
+  if (logout.match(action)) {
+    state = undefined;
+  }
+  return appReducer(state, action);
+};
+
+const persistedReducer = persistReducer(persistConfig, rootReducer);
 
 export const store = configureStore({
-  reducer: {
-    app: appReducer,
-    auth: authReducer,
-    groceryCart: groceryReducer,
-  },
+  reducer: persistedReducer,
+  middleware: getDefaultMiddleware =>
+    getDefaultMiddleware({
+      serializableCheck: {
+        ignoredActions: [FLUSH, REHYDRATE, PAUSE, PERSIST, PURGE, REGISTER],
+      },
+    }),
 });
 
+export const persistor = persistStore(store);
 // Get the type of our store variable
 export type AppStore = typeof store;
 // Infer the `RootState` and `AppDispatch` types from the store itself

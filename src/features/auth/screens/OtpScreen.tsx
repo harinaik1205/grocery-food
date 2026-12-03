@@ -22,10 +22,9 @@ import FeatherIcon from '@react-native-vector-icons/feather';
 import { COLORS } from '../../../shared/utils/constants';
 import { goBack, replace } from '../../../shared/utils/navigation';
 import Ionicons from '@react-native-vector-icons/ionicons';
-import { useFocusEffect, useRoute } from '@react-navigation/native';
+import { useRoute } from '@react-navigation/native';
+
 import { ConfirmationResult } from '@react-native-firebase/auth';
-import { useAppSelector } from '../../../store/hooks';
-import { mmkvStorage } from '../../../shared/utils/storage';
 
 type TextInputType = ComponentRef<typeof TextInput>;
 
@@ -71,10 +70,7 @@ const OtpScreen = () => {
     setIsVerifying(true);
     try {
       if (confirmation) {
-        const response = await confirmation.confirm(otp.join(''));
-        console.log('user', response);
-        // mmkvStorage.setItem('user', JSON.stringify(response));
-        // replace('vertical');
+        await confirmation.confirm(otp.join(''));
       }
     } catch (error: any) {
       console.log('Invalid code.', error);

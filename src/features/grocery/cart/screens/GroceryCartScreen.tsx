@@ -16,7 +16,7 @@ import React, { useMemo, useState } from 'react';
 import Feather from '@react-native-vector-icons/feather';
 
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { mmkvStorage } from '../../../../shared/utils/storage';
+
 import { useAppSelector } from '../../../../store/hooks';
 import { FONTS } from '../../../../shared/utils/constants';
 import CartItemList from '../components/CartItemList';
@@ -30,7 +30,7 @@ import Share from 'react-native-share';
 
 const ProductOrder = () => {
   const cart = useAppSelector(state => state.groceryCart.items);
-  const user = mmkvStorage.getItem('user');
+
   const insets = useSafeAreaInsets();
 
   const [loading, setLoading] = useState<boolean>(false);
