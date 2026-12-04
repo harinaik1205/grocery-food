@@ -1,7 +1,7 @@
 import { Image, StyleSheet, Text, View } from 'react-native';
 import React, { useEffect } from 'react';
 import { COLORS } from '../../../shared/utils/constants';
-import { replace, resetAndNavigate } from '../../../shared/utils/navigation';
+import { resetAndNavigate } from '../../../shared/utils/navigation';
 import { useAppSelector } from '../../../store/hooks';
 
 const SplashScreen = () => {
@@ -21,7 +21,10 @@ const SplashScreen = () => {
   return (
     <View style={styles.container}>
       <View style={styles.logoContainer}>
-        <Image source={require('../../../assets/images/Logo.png')} />
+        <Image
+          testID="logo"
+          source={require('../../../assets/images/Logo.png')}
+        />
       </View>
       <Text style={styles.brandName}>Zesta</Text>
       <Text style={styles.tagline}>Food & groceries, one app</Text>
