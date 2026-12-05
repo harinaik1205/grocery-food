@@ -19,6 +19,7 @@ jest.mock('redux-persist', () => ({
 jest.mock('../../src/store/hooks', () => ({
   useAppSelector: jest.fn(),
 }));
+
 const mockUseAppSelector = jest.mocked(useAppSelector);
 
 const setLoggedIn = (isLoggedIn: boolean) => {

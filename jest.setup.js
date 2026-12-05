@@ -16,3 +16,53 @@ jest.mock('react-native-mmkv', () => {
   };
   return { createMMKV };
 });
+
+// Icons
+jest.mock('@react-native-vector-icons/lucide', () => ({
+  __esModule: true,
+  default: 'Icon',
+}));
+jest.mock('@react-native-vector-icons/feather', () => ({
+  __esModule: true,
+  default: 'Icon',
+}));
+jest.mock('@react-native-vector-icons/ionicons', () => ({
+  __esModule: true,
+  default: 'Icon',
+}));
+
+jest.mock(
+  'react-native-safe-area-context',
+  () => require('react-native-safe-area-context/jest/mock').default,
+);
+
+jest.mock('react-native-config', () => ({
+  __esModule: true,
+  default: { WEB_CLIENT_ID: 'test-web-client-id' },
+}));
+
+jest.mock('@react-native-firebase/auth', () => ({
+  getAuth: jest.fn(() => ({})),
+  onAuthStateChanged: jest.fn(() => jest.fn()),
+  signInWithPhoneNumber: jest.fn(),
+  signInWithCredential: jest.fn(),
+  GoogleAuthProvider: { credential: jest.fn() },
+  FacebookAuthProvider: { credential: jest.fn() },
+}));
+
+jest.mock('react-native-nitro-google-signin', () => ({
+  GoogleOneTapSignIn: {
+    configure: jest.fn(),
+    checkPlayServices: jest.fn(),
+    signIn: jest.fn(),
+    createAccount: jest.fn(),
+    presentExplicitSignIn: jest.fn(),
+  },
+  isNoSavedCredentialFoundResponse: jest.fn(),
+  isSuccessResponse: jest.fn(),
+}));
+
+jest.mock('react-native-fbsdk-next', () => ({
+  AccessToken: { getCurrentAccessToken: jest.fn() },
+  LoginManager: { logInWithPermissions: jest.fn() },
+}));
