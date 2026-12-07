@@ -208,6 +208,7 @@ const LoginScreen = () => {
             />
           </View>
           <TouchableOpacity
+            testID="continue-btn"
             onPress={handleSignInWithPhoneNumber}
             disabled={isSendingOtp}
             style={[styles.continueButton, styles.button]}
@@ -224,6 +225,7 @@ const LoginScreen = () => {
             <View style={styles.hrLine} />
           </View>
           <TouchableOpacity
+            testID="google-signin"
             onPress={onGoogleButtonPress}
             style={[styles.button, styles.hollowButton]}
           >

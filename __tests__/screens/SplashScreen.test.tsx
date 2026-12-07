@@ -3,10 +3,11 @@ import SplashScreen from '../../src/features/auth/screens/SplashScreen';
 import { persistor, store } from '../../src/store';
 import { Provider } from 'react-redux';
 import { useAppSelector } from '../../src/store/hooks';
-import { resetAndNavigate } from '../../src/shared/utils/navigation';
+import { navigate, resetAndNavigate } from '../../src/shared/utils/navigation';
 
 jest.mock('../../src/shared/utils/navigation.ts', () => ({
   resetAndNavigate: jest.fn(),
+  navigate: jest.fn(),
 }));
 
 jest.mock('redux-persist', () => ({
@@ -64,8 +65,8 @@ describe('SplashScreen', () => {
     act(() => {
       jest.advanceTimersByTime(1500);
     });
-    expect(resetAndNavigate).toHaveBeenCalledTimes(1);
-    expect(resetAndNavigate).toHaveBeenCalledWith('login');
+    expect(navigate).toHaveBeenCalledTimes(1);
+    expect(navigate).toHaveBeenCalledWith('login');
   });
   it('Navigates to vertical if user islogged in', () => {
     setLoggedIn(true);
