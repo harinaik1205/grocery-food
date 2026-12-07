@@ -6,6 +6,7 @@ import {
 } from '../../features/auth/screens';
 import VerticalRouter from './VerticalRouter';
 import { useAppSelector } from '../../store/hooks';
+import AskLocation from '../../shared/components/AskLocation';
 
 const Stack = createNativeStackNavigator();
 
@@ -20,6 +21,7 @@ function RootStack() {
       <Stack.Screen name="login" component={LoginScreen} />
       <Stack.Screen name="otp" component={OtpScreen} />
       <Stack.Screen name="vertical" component={VerticalRouter} />
+      <Stack.Screen name="AskLocation" component={AskLocation} />
     </Stack.Navigator>
   );
 }

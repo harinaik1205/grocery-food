@@ -23,6 +23,15 @@ import AppWrapper from './src/shared/components/no-internet/AppWrapper';
 import { GROCERY_ROUTES } from './src/app/navigation/grocery/routes';
 import AuthListener from './src/shared/components/AuthListener';
 
+import Geolocation from '@react-native-community/geolocation';
+
+Geolocation.setRNConfiguration({
+  skipPermissionRequests: false,
+  authorizationLevel: 'always',
+  enableBackgroundLocationUpdates: true,
+  locationProvider: 'auto',
+});
+
 const linking = {
   prefixes: ['zesta://', 'https://grocery-delivery-app-deeplinking.vercel.app'],
   config: {

@@ -1,7 +1,7 @@
 import { Image, StyleSheet, Text, View } from 'react-native';
 import React, { useEffect } from 'react';
 import { COLORS } from '../../../shared/utils/constants';
-import { resetAndNavigate } from '../../../shared/utils/navigation';
+import { navigate, resetAndNavigate } from '../../../shared/utils/navigation';
 import { useAppSelector } from '../../../store/hooks';
 
 const SplashScreen = () => {
@@ -9,15 +9,20 @@ const SplashScreen = () => {
 
   useEffect(() => {
     const timerId = setTimeout(() => {
-      if (isLoggedIn) {
-        resetAndNavigate('vertical');
-      } else {
-        resetAndNavigate('login');
-      }
+      handleNavigation();
     }, 1500);
 
     return () => clearTimeout(timerId);
   }, []);
+
+  const handleNavigation = () => {
+    if (isLoggedIn) {
+      resetAndNavigate('vertical');
+    } else {
+      navigate('login');
+    }
+  };
+
   return (
     <View style={styles.container}>
       <View style={styles.logoContainer}>

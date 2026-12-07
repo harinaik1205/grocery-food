@@ -47,6 +47,7 @@ const Header = ({
   const topInset = insets.top;
   const colors = useColorTheme();
   const { currentVertical } = useAppSelector(state => state.app);
+  const location = useAppSelector(state => state.address.location);
 
   // Height of the part that slides away: tabs + delivery row.
   const collapseHeight = useSharedValue(0);
@@ -110,14 +111,12 @@ const Header = ({
           <VerticalTabs />
           <View style={{ backgroundColor: colors.brand }}>
             <View style={[styles.flexRow, styles.deliveryRow]}>
-              <View>
+              <View style={{ flex: 0 }}>
                 {currentVertical === 'grocery' ? (
                   <>
                     <Text style={styles.deliveryInText}>Delivery in</Text>
                     <Text style={styles.deliveryMinsText}>12 min</Text>
-                    <Text style={styles.location}>
-                      Home Madhapur, Hyderabad
-                    </Text>
+                    <Text style={styles.location}>{location.slice(0, 30)}</Text>
                   </>
                 ) : (
                   <>
@@ -142,7 +141,18 @@ const Header = ({
                   </>
                 )}
               </View>
-              <View style={[styles.flexRow, { gap: 16 }]}>
+              <View
+                style={[
+                  styles.flexRow,
+                  {
+                    gap: 16,
+                    // width: '40%',
+                    // paddingHorizontal: 16,
+                    // backgroundColor: 'yellow',
+                    justifyContent: 'flex-end',
+                  },
+                ]}
+              >
                 <Pressable style={styles.walletContainer}>
                   <Lucide name="wallet" size={20} color={colors.brand} />
                   <Text style={styles.walletBalance}>₹0</Text>
@@ -209,6 +219,7 @@ const styles = StyleSheet.create({
     color: COLORS.white,
     fontSize: 13,
     fontFamily: FONTS.semiBold,
+    // width: '70%',
   },
   currentLocationText: {
     fontSize: 16,

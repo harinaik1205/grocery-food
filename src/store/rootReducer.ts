@@ -2,9 +2,11 @@ import { combineReducers } from '@reduxjs/toolkit';
 import appReducer from './slices/appSlice';
 import groceryCartReducer from './slices/groceryCartSlice';
 import authReducer from '../features/auth/store/authSlice';
+import addressReducer from './slices/addressSlice';
 
 export const rootReducer = combineReducers({
   app: appReducer,
   groceryCart: groceryCartReducer,
   auth: authReducer,
+  address: addressReducer,
 });
