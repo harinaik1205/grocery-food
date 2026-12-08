@@ -16,8 +16,16 @@ import Divider from '../components/Divider';
 import Lucide from '@react-native-vector-icons/lucide';
 import { navigate } from '../../../shared/utils/navigation';
 import { PROFILE_ROUTES } from '../../../app/navigation/ProfileNavigation';
+import { getAuth, signOut } from '@react-native-firebase/auth';
+import { useAppDispatch } from '../../../store/hooks';
+import { logout } from '../../auth/store/authSlice';
 
 const ProfileScreen = () => {
+  const dispatch = useAppDispatch();
+  const handleLogout = () => {
+    signOut(getAuth());
+    dispatch(logout());
+  };
   return (
     <View style={{ flex: 1 }}>
       <ProfileHeader />
@@ -25,6 +33,7 @@ const ProfileScreen = () => {
         contentContainerStyle={{
           paddingBottom: 50,
         }}
+        showsVerticalScrollIndicator={false}
       >
         <ProfileDetails />
         <QuickActions />
@@ -126,7 +135,7 @@ const ProfileScreen = () => {
         </View>
 
         <View style={styles.section}>
-          <TouchableOpacity style={styles.logoutBtn}>
+          <TouchableOpacity style={styles.logoutBtn} onPress={handleLogout}>
             <Lucide name="log-out" size={15} color={'#C42E12'} />
             <Text style={styles.logoutText}>Log out</Text>
           </TouchableOpacity>
