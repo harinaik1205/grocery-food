@@ -124,6 +124,7 @@ const OtpScreen = () => {
               return (
                 // <View style={[styles.otpInput]} key={index}>
                 <TextInput
+                  testID="otp-input"
                   key={index}
                   ref={ref => {
                     otpRefs.current[index] = ref;
@@ -151,12 +152,17 @@ const OtpScreen = () => {
           </Text>
 
           <TouchableOpacity
+            testID="verify-button"
             onPress={handleVerifyOtp}
-            disabled={isVerifying}
+            disabled={isVerifying || otp.length !== 6}
             style={[styles.continueButton, styles.button]}
           >
             {isVerifying ? (
-              <ActivityIndicator size={'small'} color={COLORS.white} />
+              <ActivityIndicator
+                testID="loading-indicator"
+                size={'small'}
+                color={COLORS.white}
+              />
             ) : (
               <Text style={styles.continueButtonText}>Verify & continue</Text>
             )}
