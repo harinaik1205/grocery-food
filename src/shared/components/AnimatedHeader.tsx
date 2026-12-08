@@ -23,6 +23,7 @@ import Lucide from '@react-native-vector-icons/lucide';
 import SearchBar from './SearchBar';
 import { useColorTheme } from '../hooks/useColorTheme';
 import { useAppSelector } from '../../store/hooks';
+import { navigate } from '../utils/navigation';
 
 const HEADER_BG = '#A82A12';
 
@@ -157,7 +158,12 @@ const Header = ({
                   <Lucide name="wallet" size={20} color={colors.brand} />
                   <Text style={styles.walletBalance}>₹0</Text>
                 </Pressable>
-                <Pressable style={styles.profileIcon}>
+                <Pressable
+                  style={styles.profileIcon}
+                  onPress={() => {
+                    navigate('profile');
+                  }}
+                >
                   <Lucide name="user-round" size={22} color={colors.brand} />
                 </Pressable>
               </View>

@@ -9,5 +9,10 @@
 
 # Add any project specific keep options here:
 
+
+
+-keep class com.facebook.hermes.unicode.** { *; }
+-keep class com.facebook.jni.** { *; }
+
 # react-native-config 
 -keep class com.groceryfood.BuildConfig { *; }
