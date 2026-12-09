@@ -1,4 +1,11 @@
+# Android Emulator logs
+Pixel_8a-*.log
+*.log
 
+# Android build outputs
+android/.gradle/
+android/build/
+android/app/build/
 
 
 
