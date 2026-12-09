@@ -26,7 +26,7 @@ const GroceryHomeScreen = () => {
   const user = useAppSelector(state => state.auth.user);
   const auth = getAuth();
   return (
-    <View style={{ flex: 1 }}>
+    <View testID="GroceryHomeScreen" style={{ flex: 1 }}>
       {/* <Header /> */}
       <StatusBar barStyle="light-content" />
       <AnimatedHeader scrollY={scrollY} onHeightChange={setHeaderHeight} />

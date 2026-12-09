@@ -10,7 +10,7 @@ const SplashScreen = () => {
   useEffect(() => {
     const timerId = setTimeout(() => {
       handleNavigation();
-    }, 1500);
+    }, 3000);
 
     return () => clearTimeout(timerId);
   }, []);
@@ -31,8 +31,12 @@ const SplashScreen = () => {
           source={require('../../../assets/images/Logo.png')}
         />
       </View>
-      <Text style={styles.brandName}>Zesta</Text>
-      <Text style={styles.tagline}>Food & groceries, one app</Text>
+      <Text testID="brand-name" style={styles.brandName}>
+        Zesta
+      </Text>
+      <Text testID="tagline" style={styles.tagline}>
+        Food & groceries, one app
+      </Text>
       <View style={styles.topShadow} />
       <View style={styles.bottomShadow} />
     </View>

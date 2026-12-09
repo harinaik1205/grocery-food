@@ -131,7 +131,7 @@ const LoginScreen = () => {
   }
 
   return (
-    <View style={styles.container}>
+    <View testID="login-screen" style={styles.container}>
       <SafeAreaView
         style={{
           flex: 1,
@@ -176,6 +176,7 @@ const LoginScreen = () => {
           <View style={styles.topShadow} />
           <View style={styles.bottomShadow} />
           <TouchableOpacity
+            testID="skipBtn"
             style={styles.skipBtn}
             onPress={() => {
               resetAndNavigate('vertical');
