@@ -1,15 +1,20 @@
-import { Image, StyleSheet, Text, View } from 'react-native';
+import { Image, StatusBar, StyleSheet, Text, View } from 'react-native';
 import React from 'react';
 import { GROCERY_COLOR_THEM } from '../../../../shared/utils/theme';
 import { FONTS } from '../../../../shared/utils/constants';
 import Lucide from '@react-native-vector-icons/lucide';
 import ScreenHeader from './Header';
-import { goBack } from '../../../../shared/utils/navigation';
+import { goBack, navigate } from '../../../../shared/utils/navigation';
 import ActionButton from './ActionButton';
+import { PROFILE_ROUTES } from '../../../../app/navigation/ProfileNavigation';
 
 const SavedAddressesEmptyState = () => {
+  const handleNavigate = () => {
+    navigate(PROFILE_ROUTES.SELECT_LOCATION);
+  };
   return (
     <View style={{ flex: 1 }}>
+      <StatusBar barStyle="dark-content" />
       <ScreenHeader onBackPress={goBack} title="Saved addresses" />
       <View style={styles.body}>
         <Image
@@ -33,15 +38,13 @@ const SavedAddressesEmptyState = () => {
         <ActionButton
           variant="primary"
           label="Add new address"
-          // onPress={onAddAddress}
-          onPress={() => {}}
+          onPress={handleNavigate}
         />
         <ActionButton
           variant="outline"
           icon="locate-fixed"
           label="Use current location"
-          // onPress={onUseCurrentLocation}
-          onPress={() => {}}
+          onPress={handleNavigate}
         />
       </View>
     </View>

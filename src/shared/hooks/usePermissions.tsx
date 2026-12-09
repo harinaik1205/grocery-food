@@ -19,7 +19,7 @@ const usePermissions = () => {
     [],
   );
 
-  const requestLocation = async (): Promise<PermissionStatus> => {
+  const requestLocation = useCallback(async (): Promise<PermissionStatus> => {
     const status = await requestPermission(
       Platform.select({
         ios: PERMISSIONS.IOS.LOCATION_WHEN_IN_USE,
@@ -27,23 +27,24 @@ const usePermissions = () => {
       }),
     );
     return status;
-  };
+  }, [requestPermission]);
 
-  const checkPermissions = async (
-    type: PermissionType = 'location',
-  ): Promise<PermissionStatus> => {
-    if (type === 'notifications') {
-    }
+  const checkPermissions = useCallback(
+    async (type: PermissionType = 'location'): Promise<PermissionStatus> => {
+      if (type === 'notifications') {
+      }
 
-    const status = await check(
-      Platform.select({
-        ios: PERMISSIONS.IOS.LOCATION_WHEN_IN_USE,
-        android: PERMISSIONS.ANDROID.ACCESS_FINE_LOCATION,
-      }),
-    );
+      const status = await check(
+        Platform.select({
+          ios: PERMISSIONS.IOS.LOCATION_WHEN_IN_USE,
+          android: PERMISSIONS.ANDROID.ACCESS_FINE_LOCATION,
+        }),
+      );
 
-    return status;
-  };
+      return status;
+    },
+    [],
+  );
 
   return {
     checkPermissions,

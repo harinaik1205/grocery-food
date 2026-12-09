@@ -1,9 +1,10 @@
 import axios from 'axios';
 import Config from 'react-native-config';
 import Geolocation from '@react-native-community/geolocation';
+import { Coordinates } from '../types';
+import { PermissionStatus, RESULTS } from 'react-native-permissions';
 
 export const reverseGeoCoding = async (lat: number, lng: number) => {
-  console.log(Config.GOOGLE_MAPS_API_KEY);
   try {
     const response = await axios.get(
       `https://maps.googleapis.com/maps/api/geocode/json?latlng=${lat},${lng}&key=${Config.GOOGLE_MAPS_API_KEY}`,
@@ -42,4 +43,34 @@ export const getCurrentLocation = async () => {
       { enableHighAccuracy: true, timeout: 15000, maximumAge: 10000 },
     );
   });
+};
+
+export const getCurrentCoordinates = (): Promise<Coordinates> =>
+  new Promise((resolve, reject) => {
+    Geolocation.getCurrentPosition(
+      ({ coords }) =>
+        resolve({ latitude: coords.latitude, longitude: coords.longitude }),
+      reject,
+      { enableHighAccuracy: true, timeout: 15000, maximumAge: 10000 },
+    );
+  });
+
+const PERMISSION_DENIED_MESSAGE =
+  'Location permission is off. Move the map to pick your spot.';
+const PERMISSION_BLOCKED_MESSAGE =
+  'Location access is blocked. Enable it in Settings, or move the map to pick your spot.';
+const LOCATION_SERVICE_UNAVAILABLE_MESSAGE =
+  'Location is not available on this device. Move the map to pick your spot.';
+export const LOCATION_UNAVAILABLE_MESSAGE =
+  'Unable to read your location. Move the map to pick your spot.';
+
+export const getPermissionErrorMessage = (status: PermissionStatus): string => {
+  switch (status) {
+    case RESULTS.BLOCKED:
+      return PERMISSION_BLOCKED_MESSAGE;
+    case RESULTS.UNAVAILABLE:
+      return LOCATION_SERVICE_UNAVAILABLE_MESSAGE;
+    default:
+      return PERMISSION_DENIED_MESSAGE;
+  }
 };

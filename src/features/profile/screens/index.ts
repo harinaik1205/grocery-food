@@ -1,4 +1,5 @@
 import ProfileScreen from './ProfileScreen';
 import SavedAddresses from './SavedAddresses';
+import SelectLocationScreen from './SelectLocation';
 
-export { ProfileScreen, SavedAddresses };
+export { ProfileScreen, SavedAddresses, SelectLocationScreen };
