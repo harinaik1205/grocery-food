@@ -81,7 +81,7 @@ const OtpScreen = () => {
   }
 
   return (
-    <View style={styles.container}>
+    <View testID="OtpScreen" style={styles.container}>
       <SafeAreaView style={{ flex: 1 }}>
         <View style={styles.header}>
           <TouchableOpacity

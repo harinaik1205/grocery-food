@@ -197,6 +197,7 @@ const LoginScreen = () => {
             <Text style={styles.countryCode}>+91</Text>
             <View style={styles.divider} />
             <TextInput
+              testID="phone-input"
               style={styles.input}
               placeholder="Enter your mobile number"
               keyboardType="phone-pad"
