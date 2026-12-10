@@ -1,7 +1,25 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 
-const initialState = {
-  currentAddress: null,
+export interface AddressType {
+  id: string;
+  addressType: 'Home' | 'Work' | 'Other';
+  address: string;
+  houseNo: string;
+  building: string;
+  landmark?: string;
+  receiverName: string;
+  receiverPhone: string;
+  isDefault?: boolean;
+}
+
+interface InitailStateType {
+  location: string;
+  defaultAddress: AddressType | null;
+  addresses: AddressType[];
+}
+
+const initialState: InitailStateType = {
+  defaultAddress: null,
   addresses: [],
   location: '',
 };
@@ -13,8 +31,29 @@ const addressSlice = createSlice({
     setLocation: (state, action: PayloadAction<string>) => {
       state.location = action.payload;
     },
+    setDefaultAddress: (state, action: PayloadAction<string>) => {
+      const existedAddress = state.addresses.find(
+        address => address?.id === action.payload,
+      );
+      state.addresses = state.addresses.map(address => {
+        if (address.id === action.payload)
+          return { ...address, isDefault: true };
+        return address;
+      });
+      state.defaultAddress = existedAddress ?? null;
+    },
+    setAddresses: (state, action: PayloadAction<AddressType>) => {
+      const newAddress = { ...action.payload };
+      if (state.addresses.length === 0) {
+        state.defaultAddress = { ...newAddress, isDefault: true };
+        state.addresses.push({ ...newAddress, isDefault: true });
+      } else {
+        state.addresses.push(newAddress);
+      }
+    },
   },
 });
 
-export const { setLocation } = addressSlice.actions;
+export const { setLocation, setAddresses, setDefaultAddress } =
+  addressSlice.actions;
 export default addressSlice.reducer;
