@@ -1,5 +1,5 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import React from 'react';
+import React, { FC } from 'react';
 import { GROCERY_COLOR_THEM } from '../../../shared/utils/theme';
 import { FONTS } from '../../../shared/utils/constants';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -7,16 +7,20 @@ import Lucide from '@react-native-vector-icons/lucide';
 import { goBack } from '../../../shared/utils/navigation';
 import { useAppSelector } from '../../../store/hooks';
 
-const ProfileHeader = () => {
+interface ProfileHeaderProps {
+  title: string;
+}
+
+const ProfileHeader: FC<ProfileHeaderProps> = ({ title }) => {
   const insets = useSafeAreaInsets();
-  const user = useAppSelector(state => state.auth.user);
+
   return (
     <View style={[styles.header, { paddingTop: insets.top }]}>
       <View style={styles.titleRow}>
         <Pressable style={styles.arrowLeftIcon} onPress={goBack}>
           <Lucide name="chevron-left" size={20} color={'#fff'} />
         </Pressable>
-        <Text style={styles.profileText}>Profile</Text>
+        <Text style={styles.profileText}>{title}</Text>
       </View>
     </View>
   );
@@ -26,12 +30,10 @@ export default ProfileHeader;
 
 const styles = StyleSheet.create({
   header: {
-    // height: 220,
     backgroundColor: GROCERY_COLOR_THEM.brand,
-    // borderBottomLeftRadius: 28,
-    // borderBottomRightRadius: 28,
     paddingHorizontal: 16,
     paddingBottom: 20,
+    paddingVertical: 10,
   },
   titleRow: {
     flexDirection: 'row',

@@ -24,6 +24,8 @@ import {
 import { LocationSheet } from '../components/select-location/LocationSheet';
 import { Coordinates } from '../../../shared/types';
 import PlacesModal from '../components/select-location/PlacesModal';
+import { navigate } from '../../../shared/utils/navigation';
+import { PROFILE_ROUTES } from '../../../app/navigation/ProfileNavigation';
 
 export type SelectedLocation = Coordinates & {
   address: string;
@@ -69,8 +71,6 @@ const SelectLocationScreen = ({}) => {
 
   // Dummy search bar: pressing it opens the search modal (built separately).
   const [isSearchModalVisible, setIsSearchModalVisible] = useState(false);
-
-  /* ------------------------------ Geocoding ------------------------------- */
 
   const resolveAddress = useCallback(
     async ({ latitude, longitude }: Coordinates) => {
@@ -166,13 +166,10 @@ const SelectLocationScreen = ({}) => {
     }
   }, [initialRegion, updateSelectedLocation]);
 
-  /* ------------------------------- Handlers -------------------------------- */
-
   const handleMapMoveStart = useCallback(() => {
     setIsMoving(true);
   }, []);
 
-  // The pin is fixed at the map centre, so dragging the map moves the pin.
   const handleRegionChangeComplete = useCallback(
     (region: Coordinates) => {
       setIsMoving(false);
@@ -211,6 +208,10 @@ const SelectLocationScreen = ({}) => {
 
   const handleConfirmPress = () => {
     if (coordinates && address) {
+      navigate(PROFILE_ROUTES.ADD_ADDRESS_DETAILS, {
+        address,
+        coordinates,
+      });
     }
   };
   const canConfirm =

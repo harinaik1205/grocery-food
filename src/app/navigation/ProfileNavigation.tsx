@@ -1,5 +1,6 @@
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import {
+  AddAddressDetails,
   ProfileScreen,
   SavedAddresses,
   SelectLocationScreen,
@@ -9,6 +10,7 @@ export const PROFILE_ROUTES = {
   PROFILE: 'ProfileScreen',
   SAVED_ADDRESS: 'SavedAddress',
   SELECT_LOCATION: 'SelectLocation',
+  ADD_ADDRESS_DETAILS: 'AddAddressDetails',
 };
 const Stack = createNativeStackNavigator();
 
@@ -25,6 +27,10 @@ const ProfileStack = () => {
       <Stack.Screen
         name={PROFILE_ROUTES.SELECT_LOCATION}
         component={SelectLocationScreen}
+      />
+      <Stack.Screen
+        name={PROFILE_ROUTES.ADD_ADDRESS_DETAILS}
+        component={AddAddressDetails}
       />
     </Stack.Navigator>
   );
