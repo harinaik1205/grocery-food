@@ -23,6 +23,7 @@ import {
 } from '../components/select-location';
 import { LocationSheet } from '../components/select-location/LocationSheet';
 import { Coordinates } from '../../../shared/types';
+import PlacesModal from '../components/select-location/PlacesModal';
 
 export type SelectedLocation = Coordinates & {
   address: string;
@@ -33,7 +34,7 @@ const FALLBACK_COORDINATES: Coordinates = {
   longitude: 78.9629,
 };
 
-const STREET_LEVEL_DELTA = 0.005; // zoom used once we know where the user is
+export const STREET_LEVEL_DELTA = 0.005; // zoom used once we know where the user is
 const FALLBACK_DELTA = 10; // wide zoom used for the fallback view
 const RECENTER_ANIMATION_MS = 500;
 
@@ -173,7 +174,7 @@ const SelectLocationScreen = ({}) => {
 
   // The pin is fixed at the map centre, so dragging the map moves the pin.
   const handleRegionChangeComplete = useCallback(
-    (region: Region) => {
+    (region: Coordinates) => {
       setIsMoving(false);
       updateSelectedLocation({
         latitude: region.latitude,
@@ -259,6 +260,14 @@ const SelectLocationScreen = ({}) => {
       ) : (
         <LocationLoader />
       )}
+
+      <PlacesModal
+        setShowModal={setIsSearchModalVisible}
+        showModal={isSearchModalVisible}
+        setInitialRegion={setInitialRegion}
+        handleRegioChange={handleRegionChangeComplete}
+        moveToCoordinate={moveToCoordinate}
+      />
     </View>
   );
 };

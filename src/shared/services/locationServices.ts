@@ -9,10 +9,10 @@ export const reverseGeoCoding = async (lat: number, lng: number) => {
     const response = await axios.get(
       `https://maps.googleapis.com/maps/api/geocode/json?latlng=${lat},${lng}&key=${Config.GOOGLE_MAPS_API_KEY}`,
     );
-    console.log('reverGeocoding', response);
 
     if (response.data.status === 'OK') {
       const address = response.data.results[0].formatted_address;
+      console.log('reverGeocoding', response);
 
       return address;
     } else {
