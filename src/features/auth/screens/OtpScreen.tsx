@@ -124,7 +124,7 @@ const OtpScreen = () => {
               return (
                 // <View style={[styles.otpInput]} key={index}>
                 <TextInput
-                  testID="otp-input"
+                  testID={`otp-input-${index}`}
                   key={index}
                   ref={ref => {
                     otpRefs.current[index] = ref;
