@@ -17,13 +17,21 @@ import ProfileHeader from '../components/ProfileHeader';
 import ScreenHeader from '../components/saved-addresses/Header';
 import { goBack, navigate } from '../../../shared/utils/navigation';
 import { useAppDispatch, useAppSelector } from '../../../store/hooks';
-import { setAddresses } from '../../../store/slices/addressSlice';
+import {
+  AddressType,
+  editAddress,
+  setAddresses,
+} from '../../../store/slices/addressSlice';
 import { PROFILE_ROUTES } from '../../../app/navigation/ProfileNavigation';
 
 type Address = string | { title?: string; fullAddress?: string };
 
 type AddAddressDetailsRoute = RouteProp<
-  { AddAddressDetails: { address?: Address } | undefined },
+  {
+    AddAddressDetails:
+      | { address?: Address; selectedAddress?: AddressType }
+      | undefined;
+  },
   'AddAddressDetails'
 >;
 
@@ -49,17 +57,30 @@ const Field = ({ label, ...inputProps }: FieldProps) => (
 const AddAddressDetails = () => {
   const route = useRoute<AddAddressDetailsRoute>();
   const address = route.params?.address;
+  const selectedAddress = route?.params?.selectedAddress;
+
+  const isEdit = !!selectedAddress?.id;
+
   const user = useAppSelector(state => state.auth.user);
   const dispatch = useAppDispatch();
 
-  const [addressType, setAddressType] =
-    useState<(typeof ADDRESS_TYPES)[number]>('Home');
-  const [houseNo, setHouseNo] = useState('');
-  const [building, setBuilding] = useState('');
-  const [landmark, setLandmark] = useState('');
-  const [receiverName, setReceiverName] = useState('');
-  const [receiverPhone, setReceiverPhone] = useState(
-    user?.phoneNumber.slice(3),
+  const [addressType, setAddressType] = useState<
+    (typeof ADDRESS_TYPES)[number]
+  >(() => (isEdit ? selectedAddress.addressType : 'Home'));
+  const [houseNo, setHouseNo] = useState(() =>
+    isEdit ? selectedAddress.houseNo : '',
+  );
+  const [building, setBuilding] = useState(() =>
+    isEdit ? selectedAddress.building : '',
+  );
+  const [landmark, setLandmark] = useState(() =>
+    isEdit ? selectedAddress?.landmark ?? '' : '',
+  );
+  const [receiverName, setReceiverName] = useState(() =>
+    isEdit ? selectedAddress.receiverName : '',
+  );
+  const [receiverPhone, setReceiverPhone] = useState(() =>
+    isEdit ? selectedAddress.receiverPhone : user?.phoneNumber.slice(3),
   );
 
   const locationTitle =
@@ -75,7 +96,7 @@ const AddAddressDetails = () => {
 
   const handleSave = () => {
     const payload = {
-      id: createAddressId(),
+      id: isEdit ? selectedAddress?.id : createAddressId(),
       addressType,
       address: locationText ?? '',
       houseNo: houseNo.trim(),
@@ -84,7 +105,11 @@ const AddAddressDetails = () => {
       receiverName: receiverName.trim(),
       receiverPhone,
     };
-    dispatch(setAddresses(payload));
+    if (isEdit) {
+      dispatch(editAddress(payload));
+    } else {
+      dispatch(setAddresses(payload));
+    }
     navigate(PROFILE_ROUTES.SAVED_ADDRESS);
   };
 

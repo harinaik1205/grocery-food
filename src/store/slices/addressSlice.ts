@@ -58,9 +58,25 @@ const addressSlice = createSlice({
         address => address.id !== action.payload,
       );
     },
+    editAddress: (state, action: PayloadAction<AddressType>) => {
+      const isExisted = state.addresses.findIndex(
+        address => address.id === action.payload.id,
+      );
+      if (isExisted !== -1) {
+        state.addresses[isExisted] = {
+          ...state.addresses[isExisted],
+          ...action.payload,
+        };
+      }
+    },
   },
 });
 
-export const { setLocation, setAddresses, setDefaultAddress, deleteAddress } =
-  addressSlice.actions;
+export const {
+  setLocation,
+  setAddresses,
+  setDefaultAddress,
+  deleteAddress,
+  editAddress,
+} = addressSlice.actions;
 export default addressSlice.reducer;
