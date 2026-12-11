@@ -35,9 +35,11 @@ const addressSlice = createSlice({
       const existedAddress = state.addresses.find(
         address => address?.id === action.payload,
       );
+
       state.addresses = state.addresses.map(address => {
         if (address.id === action.payload)
           return { ...address, isDefault: true };
+        if (address.isDefault) return { ...address, isDefault: false };
         return address;
       });
       state.defaultAddress = existedAddress ?? null;
