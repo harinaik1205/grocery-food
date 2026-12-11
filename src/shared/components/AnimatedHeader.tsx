@@ -48,7 +48,7 @@ const Header = ({
   const topInset = insets.top;
   const colors = useColorTheme();
   const { currentVertical } = useAppSelector(state => state.app);
-  const location = useAppSelector(state => state.address.location);
+  const { location, defaultAddress } = useAppSelector(state => state.address);
 
   // Height of the part that slides away: tabs + delivery row.
   const collapseHeight = useSharedValue(0);
@@ -117,7 +117,14 @@ const Header = ({
                   <>
                     <Text style={styles.deliveryInText}>Delivery in</Text>
                     <Text style={styles.deliveryMinsText}>12 min</Text>
-                    <Text style={styles.location}>{location.slice(0, 30)}</Text>
+                    <Text style={styles.location}>
+                      {defaultAddress
+                        ? `${
+                            defaultAddress.addressType
+                          } - ${defaultAddress.address.slice(0, 30)}`
+                        : location.slice(0, 30)}
+                      ...
+                    </Text>
                   </>
                 ) : (
                   <>
@@ -147,9 +154,6 @@ const Header = ({
                   styles.flexRow,
                   {
                     gap: 16,
-                    // width: '40%',
-                    // paddingHorizontal: 16,
-                    // backgroundColor: 'yellow',
                     justifyContent: 'flex-end',
                   },
                 ]}
@@ -223,9 +227,8 @@ const styles = StyleSheet.create({
   },
   location: {
     color: COLORS.white,
-    fontSize: 13,
+    fontSize: 11,
     fontFamily: FONTS.semiBold,
-    // width: '70%',
   },
   currentLocationText: {
     fontSize: 16,

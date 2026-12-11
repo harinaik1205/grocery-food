@@ -1,5 +1,5 @@
 import { FlatList, ListRenderItem, StyleSheet, View } from 'react-native';
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useMemo, useState } from 'react';
 import { useAppDispatch, useAppSelector } from '../../../store/hooks';
 import SavedAddressesEmptyState from '../components/saved-addresses/EmptyState';
 import ScreenHeader from '../components/saved-addresses/Header';
@@ -24,6 +24,16 @@ const ItemSeparator = () => <View style={styles.separator} />;
 const SavedAddresses = () => {
   const addresses = useAppSelector(state => state.address.addresses);
   const dispatch = useAppDispatch();
+
+  const savedAddresses = useMemo(() => {
+    const newAddresses = [...addresses];
+    const idx = newAddresses.findIndex(address => address.isDefault);
+    if (idx !== -1) {
+      newAddresses.splice(idx, 1);
+      return [addresses[idx], ...newAddresses];
+    }
+    return newAddresses;
+  }, [addresses]);
 
   const [selectedAddress, setSelectedAddress] = useState<AddressType | null>(
     null,
@@ -97,7 +107,7 @@ const SavedAddresses = () => {
     <View style={styles.container}>
       <ScreenHeader onBackPress={goBack} title="Saved addresses" />
       <FlatList
-        data={addresses}
+        data={savedAddresses}
         keyExtractor={item => item.id}
         renderItem={renderItem}
         ItemSeparatorComponent={ItemSeparator}

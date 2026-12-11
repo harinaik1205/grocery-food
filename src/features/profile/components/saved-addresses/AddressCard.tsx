@@ -1,9 +1,21 @@
 import React, { memo } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import {
+  Pressable,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 import Lucide from '@react-native-vector-icons/lucide';
 import { GROCERY_COLOR_THEM } from '../../../../shared/utils/theme';
-import { AddressType } from '../../../../store/slices/addressSlice';
+import {
+  AddressType,
+  setDefaultAddress,
+} from '../../../../store/slices/addressSlice';
 import { FONTS } from '../../../../shared/utils/constants';
+import { useAppDispatch } from '../../../../store/hooks';
+import { navigate } from '../../../../shared/utils/navigation';
+import { GROCERY_ROUTES } from '../../../../app/navigation/grocery/routes';
 
 type IconName = React.ComponentProps<typeof Lucide>['name'];
 
@@ -31,9 +43,20 @@ interface AddressCardProps {
 
 const AddressCard = ({ address, onMenuPress }: AddressCardProps) => {
   const { addressType, isDefault, receiverName, receiverPhone } = address;
+  const dispatch = useAppDispatch();
+
+  const handlePress = () => {
+    navigate('vertical', {
+      screen: GROCERY_ROUTES.GROCERY_TABS,
+    });
+    dispatch(setDefaultAddress(address.id));
+  };
 
   return (
-    <View style={[styles.card, isDefault && styles.cardDefault]}>
+    <TouchableOpacity
+      onPress={handlePress}
+      style={[styles.card, isDefault && styles.cardDefault]}
+    >
       <View style={styles.iconWrap}>
         <Lucide
           name={ADDRESS_TYPE_ICON[addressType]}
@@ -72,14 +95,13 @@ const AddressCard = ({ address, onMenuPress }: AddressCardProps) => {
           color={GROCERY_COLOR_THEM.muted}
         />
       </Pressable>
-    </View>
+    </TouchableOpacity>
   );
 };
 
 export default memo(AddressCard);
 
 const styles = StyleSheet.create({
-  // Figma: 358 wide, icon at x/y 15.5 => 1.5 border + 14 padding; menu inset 13.5 => 1.5 + 12
   card: {
     flexDirection: 'row',
     alignItems: 'flex-start',

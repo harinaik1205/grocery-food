@@ -87,12 +87,16 @@ const AddressOptionsSheet = ({
               <View style={styles.divider} />
               <OptionRow icon="pencil" label="Edit address" onPress={onEdit} />
               <View style={styles.divider} />
-              <OptionRow
-                icon="star"
-                label="Set as default"
-                onPress={onSetDefault}
-              />
-              <View style={styles.divider} />
+              {!address.isDefault && (
+                <>
+                  <OptionRow
+                    icon="star"
+                    label="Set as default"
+                    onPress={onSetDefault}
+                  />
+                  <View style={styles.divider} />
+                </>
+              )}
               <OptionRow
                 icon="trash-2"
                 label="Delete address"
