@@ -51,9 +51,14 @@ const addressSlice = createSlice({
         state.addresses.push(newAddress);
       }
     },
+    deleteAddress: (state, action: PayloadAction<string>) => {
+      state.addresses = state.addresses.filter(
+        address => address.id !== action.payload,
+      );
+    },
   },
 });
 
-export const { setLocation, setAddresses, setDefaultAddress } =
+export const { setLocation, setAddresses, setDefaultAddress, deleteAddress } =
   addressSlice.actions;
 export default addressSlice.reducer;

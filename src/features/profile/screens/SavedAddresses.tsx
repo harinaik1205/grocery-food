@@ -1,26 +1,35 @@
 import { FlatList, ListRenderItem, StyleSheet, View } from 'react-native';
-import React, { useCallback } from 'react';
-import { useAppSelector } from '../../../store/hooks';
+import React, { useCallback, useState } from 'react';
+import { useAppDispatch, useAppSelector } from '../../../store/hooks';
 import SavedAddressesEmptyState from '../components/saved-addresses/EmptyState';
 import ScreenHeader from '../components/saved-addresses/Header';
 import AddressCard from '../components/saved-addresses/AddressCard';
 
 import { goBack, navigate } from '../../../shared/utils/navigation';
 import { GROCERY_COLOR_THEM } from '../../../shared/utils/theme';
-import { AddressType } from '../../../store/slices/addressSlice';
+import {
+  AddressType,
+  setDefaultAddress,
+  deleteAddress,
+} from '../../../store/slices/addressSlice';
 import CurrentLocation from '../components/saved-addresses/CurrentLocation';
 import SectionLabel from '../components/saved-addresses/SeactionLabel';
 import { PROFILE_ROUTES } from '../../../app/navigation/ProfileNavigation';
 import BottomActionBar from '../components/saved-addresses/BottomActionBar';
-
-// AddressType has no id, so index keeps keys unique. Add an id to the type if you can.
-const keyExtractor = (item: AddressType, index: number) =>
-  `${item.addressType}-${item.houseNo}-${index}`;
+import DeleteAddressDialog from '../components/saved-addresses/DeleteAddressDialog';
+import AddressOptionsSheet from '../components/saved-addresses/AddressOptionsSheet';
 
 const ItemSeparator = () => <View style={styles.separator} />;
 
 const SavedAddresses = () => {
   const addresses = useAppSelector(state => state.address.addresses);
+  const dispatch = useAppDispatch();
+
+  const [selectedAddress, setSelectedAddress] = useState<AddressType | null>(
+    null,
+  );
+  const [isOptionsVisible, setIsOptionsVisible] = useState(false);
+  const [isDeleteVisible, setIsDeleteVisible] = useState(false);
 
   const handleUseCurrentLocation = useCallback(() => {
     navigate(PROFILE_ROUTES.SELECT_LOCATION);
@@ -30,9 +39,50 @@ const SavedAddresses = () => {
     navigate(PROFILE_ROUTES.SELECT_LOCATION);
   }, []);
 
-  const handleMenuPress = useCallback((_address: AddressType) => {
-    // TODO: open the "Address options" bottom sheet for this address
+  const handleMenuPress = useCallback((address: AddressType) => {
+    setSelectedAddress(address);
+    setIsOptionsVisible(true);
   }, []);
+
+  const handleCloseOptions = () => {
+    setIsOptionsVisible(false);
+  };
+
+  const handleEditAddress = useCallback(() => {
+    if (!selectedAddress) {
+      return;
+    }
+    setIsOptionsVisible(false);
+    navigate('AddAddressDetails', {
+      address: selectedAddress.address,
+      selectedAddress,
+    });
+  }, [selectedAddress]);
+
+  const handleSetDefaultAddress = useCallback(() => {
+    if (!selectedAddress) {
+      return;
+    }
+    dispatch(setDefaultAddress(selectedAddress.id));
+    setIsOptionsVisible(false);
+  }, [dispatch, selectedAddress]);
+
+  const handleDeleteAddressPress = useCallback(() => {
+    setIsOptionsVisible(false);
+    setIsDeleteVisible(true);
+  }, []);
+
+  const handleCancelDelete = useCallback(() => {
+    setIsDeleteVisible(false);
+  }, []);
+
+  const handleConfirmDelete = useCallback(() => {
+    if (!selectedAddress) {
+      return;
+    }
+    dispatch(deleteAddress(selectedAddress.id));
+    setIsDeleteVisible(false);
+  }, [dispatch, selectedAddress]);
 
   const renderItem: ListRenderItem<AddressType> = useCallback(
     ({ item }) => <AddressCard address={item} onMenuPress={handleMenuPress} />,
@@ -48,7 +98,7 @@ const SavedAddresses = () => {
       <ScreenHeader onBackPress={goBack} title="Saved addresses" />
       <FlatList
         data={addresses}
-        keyExtractor={keyExtractor}
+        keyExtractor={item => item.id}
         renderItem={renderItem}
         ItemSeparatorComponent={ItemSeparator}
         ListHeaderComponent={
@@ -61,6 +111,21 @@ const SavedAddresses = () => {
         showsVerticalScrollIndicator={false}
       />
       <BottomActionBar title="Add new address" onPress={handleAddAddress} />
+
+      <AddressOptionsSheet
+        visible={isOptionsVisible}
+        address={selectedAddress}
+        onClose={handleCloseOptions}
+        onEdit={handleEditAddress}
+        onSetDefault={handleSetDefaultAddress}
+        onDelete={handleDeleteAddressPress}
+      />
+      <DeleteAddressDialog
+        visible={isDeleteVisible}
+        address={selectedAddress}
+        onCancel={handleCancelDelete}
+        onConfirm={handleConfirmDelete}
+      />
     </View>
   );
 };
