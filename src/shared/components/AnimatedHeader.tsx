@@ -121,9 +121,8 @@ const Header = ({
                       {defaultAddress
                         ? `${
                             defaultAddress.addressType
-                          } - ${defaultAddress.address.slice(0, 30)}`
-                        : location.slice(0, 30)}
-                      ...
+                          } - ${defaultAddress.address.slice(0, 30)}...`
+                        : `${location.slice(0, 30)}...`}
                     </Text>
                   </>
                 ) : (

@@ -138,11 +138,12 @@ const SearchBar = ({
         onPress={onPress}
         style={[styles.container, style]}
       >
-        <Ionicons name="search" size={22} color={COLORS.ink} />
-
-        {/* <Text style={styles.placeholder} numberOfLines={1}>
-          {placeholder}
-        </Text> */}
+        <Ionicons
+          testID="Ionicons"
+          name="search"
+          size={22}
+          color={COLORS.ink}
+        />
 
         <View style={styles.textRow}>
           <Text style={styles.placeholder}>{`${prefix} `}</Text>
@@ -160,7 +161,7 @@ const SearchBar = ({
 
         <View style={styles.divider} />
 
-        <Ionicons name="mic" size={22} color={COLORS.ink} />
+        <Ionicons testID="Ionicons" name="mic" size={22} color={COLORS.ink} />
       </Pressable>
     </Reanimated.View>
   );

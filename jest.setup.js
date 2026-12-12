@@ -66,3 +66,14 @@ jest.mock('react-native-fbsdk-next', () => ({
   AccessToken: { getCurrentAccessToken: jest.fn() },
   LoginManager: { logInWithPermissions: jest.fn() },
 }));
+
+jest.mock('react-native-reanimated', () => {
+  const { View } = require('react-native');
+  return {
+    __esModule: true,
+    default: { View },
+    useSharedValue: jest.fn(initial => ({ value: initial })),
+    useAnimatedStyle: jest.fn(callback => callback()),
+    interpolateColor: jest.fn(() => 'interpolated-color'),
+  };
+});
