@@ -4,7 +4,9 @@ import { verticalRegistry } from '../verticals/verticalRegistry';
 import usePermissions from '../../shared/hooks/usePermissions';
 import { getCurrentLocation } from '../../shared/services/locationServices';
 import { setLocation } from '../../store/slices/addressSlice';
-import { navigate, resetAndNavigate } from '../../shared/utils/navigation';
+import { navigate } from '../../shared/utils/navigation';
+import AskLocation from '../../shared/components/AskLocation';
+import { setShowPermissionModel } from '../../store/slices/permissionSlice';
 
 const VerticalRouter = () => {
   const dispatch = useAppDispatch();
@@ -13,8 +15,10 @@ const VerticalRouter = () => {
   useEffect(() => {
     const handleNavigation = async () => {
       const status = await checkPermissions('location');
+      console.log(status);
       if (status !== 'blocked' && status !== 'granted') {
         const locationStatus = await requestLocation();
+        console.log('if', locationStatus);
         if (locationStatus === 'granted') {
           try {
             const location = await getCurrentLocation();
@@ -23,9 +27,12 @@ const VerticalRouter = () => {
             console.log(error);
           }
         } else {
-          navigate('AskLocation');
+          if (locationStatus === 'blocked') {
+            dispatch(setShowPermissionModel(true));
+          }
         }
       } else {
+        console.log('else', status);
         if (status === 'granted') {
           try {
             const location = await getCurrentLocation();
@@ -34,7 +41,7 @@ const VerticalRouter = () => {
             console.log(error);
           }
         } else {
-          navigate('AskLocation');
+          dispatch(setShowPermissionModel(true));
         }
       }
     };
@@ -43,7 +50,11 @@ const VerticalRouter = () => {
 
   const vertical = useAppSelector(state => state.app.currentVertical);
   const VerticalNavigation = verticalRegistry[vertical].navigation;
-  return <VerticalNavigation />;
+  return (
+    <>
+      <VerticalNavigation />
+    </>
+  );
 };
 
 export default VerticalRouter;

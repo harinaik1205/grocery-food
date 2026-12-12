@@ -34,8 +34,6 @@ const GroceryHomeScreen = () => {
         contentContainerStyle={{
           paddingBottom: 100,
           paddingTop: headerHeight,
-
-          // backgroundColor: '#E7DED6',
           backgroundColor: '#EDE3DB',
         }}
         onScroll={onScroll}

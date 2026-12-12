@@ -24,6 +24,7 @@ import { GROCERY_ROUTES } from './src/app/navigation/grocery/routes';
 import AuthListener from './src/shared/components/AuthListener';
 
 import Geolocation from '@react-native-community/geolocation';
+import AskLocation from './src/shared/components/AskLocation';
 
 Geolocation.setRNConfiguration({
   skipPermissionRequests: false,
@@ -62,6 +63,7 @@ function App() {
             <NavigationContainer ref={navigationRef} linking={linking}>
               <AppWrapper>
                 <RootStack />
+                <AskLocation />
               </AppWrapper>
             </NavigationContainer>
           </AuthListener>

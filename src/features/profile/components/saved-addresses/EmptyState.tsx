@@ -7,10 +7,24 @@ import ScreenHeader from './Header';
 import { goBack, navigate } from '../../../../shared/utils/navigation';
 import ActionButton from './ActionButton';
 import { PROFILE_ROUTES } from '../../../../app/navigation/ProfileNavigation';
+import usePermissions from '../../../../shared/hooks/usePermissions';
+import { useAppDispatch } from '../../../../store/hooks';
+import { setShowPermissionModel } from '../../../../store/slices/permissionSlice';
 
 const SavedAddressesEmptyState = () => {
-  const handleNavigate = () => {
-    navigate(PROFILE_ROUTES.SELECT_LOCATION);
+  const { checkPermissions, requestLocation } = usePermissions();
+  const dispatch = useAppDispatch();
+  const handleNavigate = async () => {
+    const status = await checkPermissions('location');
+
+    if (status === 'denied') {
+      const locationStatus = await requestLocation();
+      if (locationStatus === 'blocked') {
+        dispatch(setShowPermissionModel(true));
+      }
+    } else {
+      navigate(PROFILE_ROUTES.SELECT_LOCATION);
+    }
   };
   return (
     <View style={{ flex: 1 }}>

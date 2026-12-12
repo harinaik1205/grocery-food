@@ -18,12 +18,15 @@ import { PROFILE_ROUTES } from '../../../app/navigation/ProfileNavigation';
 import BottomActionBar from '../components/saved-addresses/BottomActionBar';
 import DeleteAddressDialog from '../components/saved-addresses/DeleteAddressDialog';
 import AddressOptionsSheet from '../components/saved-addresses/AddressOptionsSheet';
+import usePermissions from '../../../shared/hooks/usePermissions';
+import { setShowPermissionModel } from '../../../store/slices/permissionSlice';
 
 const ItemSeparator = () => <View style={styles.separator} />;
 
 const SavedAddresses = () => {
   const addresses = useAppSelector(state => state.address.addresses);
   const dispatch = useAppDispatch();
+  const { checkPermissions, requestLocation } = usePermissions();
 
   const savedAddresses = useMemo(() => {
     const newAddresses = [...addresses];
@@ -41,12 +44,30 @@ const SavedAddresses = () => {
   const [isOptionsVisible, setIsOptionsVisible] = useState(false);
   const [isDeleteVisible, setIsDeleteVisible] = useState(false);
 
-  const handleUseCurrentLocation = useCallback(() => {
-    navigate(PROFILE_ROUTES.SELECT_LOCATION);
+  const handleUseCurrentLocation = useCallback(async () => {
+    const status = await checkPermissions('location');
+
+    if (status === 'denied') {
+      const locationStatus = await requestLocation();
+      if (locationStatus === 'blocked') {
+        dispatch(setShowPermissionModel(true));
+      }
+    } else {
+      navigate(PROFILE_ROUTES.SELECT_LOCATION);
+    }
   }, []);
 
-  const handleAddAddress = useCallback(() => {
-    navigate(PROFILE_ROUTES.SELECT_LOCATION);
+  const handleAddAddress = useCallback(async () => {
+    const status = await checkPermissions('location');
+
+    if (status === 'denied') {
+      const locationStatus = await requestLocation();
+      if (locationStatus === 'blocked') {
+        dispatch(setShowPermissionModel(true));
+      }
+    } else {
+      navigate(PROFILE_ROUTES.SELECT_LOCATION);
+    }
   }, []);
 
   const handleMenuPress = useCallback((address: AddressType) => {

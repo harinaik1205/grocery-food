@@ -17,7 +17,7 @@ import { logout } from '../features/auth/store/authSlice';
 const persistConfig = {
   key: 'root',
   storage: reduxStorage,
-  whitelist: ['auth', 'groceryCart'],
+  whitelist: ['auth', 'groceryCart', 'permission'],
 };
 
 const rootReducer: typeof appReducer = (state, action) => {

@@ -34,12 +34,13 @@ const VerticalTabItem: React.FC<VerticalItemProps> = ({
         ]}
       >
         <LucideIcon
+          testID="lucide-icon"
           name={iconName}
           size={22}
           color={isActive ? colors.white : colors.brand}
         />
         <Text
-          style={[styles.label, { color: isActive ? '#ffff' : colors.brand }]}
+          style={[styles.label, { color: isActive ? '#ffffff' : colors.brand }]}
         >
           {label}
         </Text>
