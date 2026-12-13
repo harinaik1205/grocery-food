@@ -9,6 +9,7 @@ const modulesToTransform = [
   'redux', // redux, redux-thunk, redux-persist
   'immer',
   'reselect',
+  'react-native-maps',
 ].join('|');
 
 module.exports = {
@@ -30,7 +31,7 @@ module.exports = {
   // transformIgnorePatterns: [
   //   'node_modules/(?!((jest-)?react-native|@react-native(-community)?|react-redux|@reduxjs/toolkit|immer|redux|redux-thunk|reselect|@react-native)/)',
   // ],
-  transformIgnorePatterns: [`node_modules/(?!(${modulesToTransform}))`],
+  transformIgnorePatterns: [`node_modules/(?!(jest-)?(${modulesToTransform}))`],
   globals: {
     'ts-jest': {
       babelConfig: true,

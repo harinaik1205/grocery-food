@@ -6,15 +6,15 @@ import {
   userEvent,
   waitFor,
 } from '@testing-library/react-native';
-import { OtpScreen } from '../../src/features/auth/screens';
+import { OtpScreen } from '../../../src/features/auth/screens';
 import { useRoute } from '@react-navigation/native';
-import { goBack, replace } from '../../src/shared/utils/navigation';
+import { goBack, replace } from '../../../src/shared/utils/navigation';
 
 jest.mock('@react-navigation/native', () => ({
   useRoute: jest.fn(),
 }));
 
-jest.mock('../../src/shared/utils/navigation.ts', () => ({
+jest.mock('../../../src/shared/utils/navigation.ts', () => ({
   replace: jest.fn(),
   goBack: jest.fn(),
 }));

@@ -5,12 +5,12 @@ import {
   userEvent,
   waitFor,
 } from '@testing-library/react-native';
-import { LoginScreen } from '../../src/features/auth/screens';
+import { LoginScreen } from '../../../src/features/auth/screens';
 import {
   navigate,
   replace,
   resetAndNavigate,
-} from '../../src/shared/utils/navigation';
+} from '../../../src/shared/utils/navigation';
 import {
   FacebookAuthProvider,
   getAuth,
@@ -26,7 +26,7 @@ import {
 } from 'react-native-nitro-google-signin';
 import { AccessToken, LoginManager } from 'react-native-fbsdk-next';
 
-jest.mock('../../src/shared/utils/navigation.ts', () => ({
+jest.mock('../../../src/shared/utils/navigation.ts', () => ({
   resetAndNavigate: jest.fn(),
   navigate: jest.fn(),
   replace: jest.fn(),

@@ -1,4 +1,88 @@
 // jest.setup.js
+
+jest.mock('@react-native-community/geolocation', () => {
+  const mockGeolocation = {
+    setRNConfiguration: jest.fn(),
+    requestAuthorization: jest.fn(success => success && success()),
+    getCurrentPosition: jest.fn(success =>
+      success({
+        coords: {
+          latitude: 17.385,
+          longitude: 78.4867,
+          altitude: 0,
+          accuracy: 5,
+          altitudeAccuracy: 5,
+          heading: 0,
+          speed: 0,
+        },
+        timestamp: Date.now(),
+      }),
+    ),
+    watchPosition: jest.fn(() => 1),
+    clearWatch: jest.fn(),
+    stopObserving: jest.fn(),
+  };
+
+  return {
+    __esModule: true,
+    default: mockGeolocation,
+    ...mockGeolocation,
+  };
+});
+
+jest.mock('react-native-maps', () => {
+  const React = require('react');
+  const { View } = require('react-native');
+
+  const MockMapView = React.forwardRef((props, ref) => {
+    React.useImperativeHandle(ref, () => ({
+      animateToRegion: jest.fn(),
+      animateCamera: jest.fn(),
+      fitToCoordinates: jest.fn(),
+      fitToElements: jest.fn(),
+      getCamera: jest.fn().mockResolvedValue({}),
+      getMapBoundaries: jest.fn().mockResolvedValue({}),
+      pointForCoordinate: jest.fn().mockResolvedValue({ x: 0, y: 0 }),
+    }));
+    return React.createElement(
+      View,
+      { testID: 'map-view', ...props },
+      props.children,
+    );
+  });
+  MockMapView.displayName = 'MapView';
+
+  const makeMock = name => {
+    const Comp = props =>
+      React.createElement(
+        View,
+        { testID: name.toLowerCase(), ...props },
+        props.children,
+      );
+    Comp.displayName = name;
+    return Comp;
+  };
+
+  return {
+    __esModule: true,
+    default: MockMapView,
+    MapView: MockMapView,
+    Marker: makeMock('Marker'),
+    Callout: makeMock('Callout'),
+    Polyline: makeMock('Polyline'),
+    Polygon: makeMock('Polygon'),
+    Circle: makeMock('Circle'),
+    Overlay: makeMock('Overlay'),
+    Heatmap: makeMock('Heatmap'),
+    PROVIDER_GOOGLE: 'google',
+    PROVIDER_DEFAULT: null,
+  };
+});
+
+jest.mock('react-native-permissions', () =>
+  require('react-native-permissions/mock'),
+);
+
 jest.mock('react-native-mmkv', () => {
   const createMMKV = () => {
     const store = new Map();

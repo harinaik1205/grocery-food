@@ -34,11 +34,8 @@ const SavedAddressesEmptyState = () => {
         <Image
           source={require('../../../../assets/images/saved-address-empty-state.png')}
           style={styles.illustration}
+          alt="No Saved Addresses Image"
           resizeMode="contain"
-          // Decorative: the title and description carry the meaning.
-          accessible={false}
-          accessibilityElementsHidden
-          importantForAccessibility="no-hide-descendants"
           testID="saved-addresses-empty-state-illustration"
         />
         <Text style={styles.title}>No saved addresses</Text>
