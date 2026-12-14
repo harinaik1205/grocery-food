@@ -1,4 +1,5 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
+import { Coordinates } from '../../shared/types';
 
 export interface AddressType {
   id: string;
@@ -10,6 +11,7 @@ export interface AddressType {
   receiverName: string;
   receiverPhone: string;
   isDefault?: boolean;
+  coordinates?: Coordinates;
 }
 
 interface InitailStateType {

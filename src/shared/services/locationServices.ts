@@ -12,7 +12,6 @@ export const reverseGeoCoding = async (lat: number, lng: number) => {
 
     if (response.data.status === 'OK') {
       const address = response.data.results[0].formatted_address;
-      console.log('reverGeocoding', response);
 
       return address;
     } else {

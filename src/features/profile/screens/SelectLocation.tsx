@@ -26,6 +26,7 @@ import { Coordinates } from '../../../shared/types';
 import PlacesModal from '../components/select-location/PlacesModal';
 import { navigate } from '../../../shared/utils/navigation';
 import { PROFILE_ROUTES } from '../../../app/navigation/ProfileNavigation';
+import { useAppSelector } from '../../../store/hooks';
 
 export type SelectedLocation = Coordinates & {
   address: string;
@@ -51,25 +52,19 @@ const toRegion = (
 });
 
 const SelectLocationScreen = ({}) => {
-  const { checkPermissions, requestLocation } = usePermissions();
   const mapRef = useRef<MapView>(null);
 
-  // Map
   const [initialRegion, setInitialRegion] = useState<Region | null>(null);
   const [isMoving, setIsMoving] = useState(false);
 
-  // Selected location (the coordinates under the pin) and its address
   const [coordinates, setCoordinates] = useState<Coordinates | null>(null);
   const [address, setAddress] = useState('');
   const [isResolvingAddress, setIsResolvingAddress] = useState(false);
   const [addressFailed, setAddressFailed] = useState(false);
 
-  // Device location
   const [isLocating, setIsLocating] = useState(false);
-  const [hasLocationPermission, setHasLocationPermission] = useState(false);
   const [locationError, setLocationError] = useState<string | null>(null);
 
-  // Dummy search bar: pressing it opens the search modal (built separately).
   const [isSearchModalVisible, setIsSearchModalVisible] = useState(false);
 
   const resolveAddress = useCallback(
@@ -101,62 +96,24 @@ const SelectLocationScreen = ({}) => {
     [resolveAddress],
   );
 
-  /* --------------------------- Device location ---------------------------- */
-
-  const ensureLocationPermission =
-    useCallback(async (): Promise<PermissionStatus> => {
-      const current = await checkPermissions('location');
-      return current === RESULTS.DENIED ? requestLocation() : current;
-    }, [checkPermissions, requestLocation]);
-
-  const locateUser = useCallback(async (): Promise<Coordinates | null> => {
-    setLocationError(null);
-    try {
-      const status = await ensureLocationPermission();
-      const isAllowed =
-        status === RESULTS.GRANTED || status === RESULTS.LIMITED;
-
-      setHasLocationPermission(isAllowed);
-      if (!isAllowed) {
-        setLocationError(getPermissionErrorMessage(status));
-        return null;
-      }
-
-      return await getCurrentCoordinates();
-    } catch {
-      setLocationError(LOCATION_UNAVAILABLE_MESSAGE);
-      return null;
-    }
-  }, [ensureLocationPermission]);
-
   const moveToCoordinate = useCallback((target: Coordinates) => {
     mapRef.current?.animateToRegion(toRegion(target), RECENTER_ANIMATION_MS);
   }, []);
 
-  // 1. On mount: read the device location once and use it as the starting view.
   useEffect(() => {
-    let cancelled = false;
-
     const handleUserLocation = async () => {
-      const current = await locateUser();
-      if (cancelled) {
-        return;
-      }
-      setInitialRegion(
-        current
-          ? toRegion(current)
-          : toRegion(FALLBACK_COORDINATES, FALLBACK_DELTA),
+      Geolocation.getCurrentPosition(
+        position => {
+          const coords = position.coords;
+          setInitialRegion(toRegion(coords));
+        },
+        error => setLocationError(error.message),
       );
     };
 
     handleUserLocation();
+  }, []);
 
-    return () => {
-      cancelled = true;
-    };
-  }, [locateUser]);
-
-  // 2. Resolve the address for the starting view as soon as the map mounts.
   useEffect(() => {
     if (initialRegion) {
       updateSelectedLocation({
@@ -183,12 +140,15 @@ const SelectLocationScreen = ({}) => {
 
   const handleRecenterPress = useCallback(async () => {
     setIsLocating(true);
-    const current = await locateUser();
-    setIsLocating(false);
-    if (current) {
-      moveToCoordinate(current);
-    }
-  }, [locateUser, moveToCoordinate]);
+    Geolocation.getCurrentPosition(
+      position => {
+        const coords = position.coords;
+        setIsLocating(false);
+        moveToCoordinate(coords);
+      },
+      error => setLocationError(error.message),
+    );
+  }, []);
 
   const handleRetryAddress = useCallback(() => {
     if (coordinates) {
@@ -197,12 +157,6 @@ const SelectLocationScreen = ({}) => {
   }, [coordinates, resolveAddress]);
 
   const handleSearchPress = useCallback(() => {
-    // TODO(search modal): render
-    //   <SearchLocationModal
-    //     visible={isSearchModalVisible}
-    //     onClose={() => setIsSearchModalVisible(false)}
-    //     onSelect={moveToCoordinate}   // recentres the map and re-geocodes
-    //   />
     setIsSearchModalVisible(true);
   }, []);
 
@@ -231,7 +185,6 @@ const SelectLocationScreen = ({}) => {
               onPanDrag={handleMapMoveStart}
               onRegionChange={handleMapMoveStart}
               onRegionChangeComplete={handleRegionChangeComplete}
-              showsUserLocation={hasLocationPermission}
               showsMyLocationButton={false}
             />
 

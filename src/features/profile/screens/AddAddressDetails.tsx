@@ -23,13 +23,18 @@ import {
   setAddresses,
 } from '../../../store/slices/addressSlice';
 import { PROFILE_ROUTES } from '../../../app/navigation/ProfileNavigation';
+import { Coordinates } from '../../../shared/types';
 
 type Address = string | { title?: string; fullAddress?: string };
 
 type AddAddressDetailsRoute = RouteProp<
   {
     AddAddressDetails:
-      | { address?: Address; selectedAddress?: AddressType }
+      | {
+          address?: Address;
+          selectedAddress?: AddressType;
+          coordinates?: Coordinates;
+        }
       | undefined;
   },
   'AddAddressDetails'
@@ -57,6 +62,7 @@ const Field = ({ label, ...inputProps }: FieldProps) => (
 const AddAddressDetails = () => {
   const route = useRoute<AddAddressDetailsRoute>();
   const address = route.params?.address;
+  const coordinates = route.params?.coordinates;
   const selectedAddress = route?.params?.selectedAddress;
 
   const isEdit = !!selectedAddress?.id;
@@ -104,6 +110,7 @@ const AddAddressDetails = () => {
       landmark: landmark.trim(),
       receiverName: receiverName.trim(),
       receiverPhone,
+      coordinates: isEdit ? selectedAddress?.coordinates : coordinates,
     };
     if (isEdit) {
       dispatch(editAddress(payload));
