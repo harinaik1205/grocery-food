@@ -37,4 +37,5 @@ module.exports = {
       babelConfig: true,
     },
   },
+  resolver: 'react-native-reanimated/jest/resolver',
 };

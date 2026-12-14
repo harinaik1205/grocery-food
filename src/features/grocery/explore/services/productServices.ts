@@ -1,5 +1,6 @@
 import axios from 'axios';
 import { BASE_URL } from '../../../../services/config';
+console.log(BASE_URL);
 
 export const getAllCategories = async () => {
   try {
@@ -7,6 +8,7 @@ export const getAllCategories = async () => {
     return response.data;
   } catch (error) {
     console.log(error);
+
     return [];
   }
 };

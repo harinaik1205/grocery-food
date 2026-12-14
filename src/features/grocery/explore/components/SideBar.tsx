@@ -59,8 +59,6 @@ const Sidebar: FC<SidebarProps> = ({
     transform: [{ translateY: indicatorPosition.value }],
   }));
 
-  // console.log('selectedCategory', selectedCategory);
-
   return (
     <View style={styles.sidebar}>
       <ScrollView
@@ -77,11 +75,11 @@ const Sidebar: FC<SidebarProps> = ({
             }));
 
             const isActive = selectedCategory?._id === category?._id;
-            console.log(isActive, selectedCategory?.name);
 
             return (
               <TouchableOpacity
                 key={index}
+                testID={String(category?._id)}
                 // activeOpacity={1}
                 style={styles.categoryBtn}
                 onPress={() => {
@@ -98,6 +96,7 @@ const Sidebar: FC<SidebarProps> = ({
                   <Animated.Image
                     source={{ uri: category?.image }}
                     style={[styles.image, animatedStyle]}
+                    testID={`${category.name} image`}
                   />
                 </View>
                 <Text

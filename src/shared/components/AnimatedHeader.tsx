@@ -220,13 +220,13 @@ const styles = StyleSheet.create({
     color: COLORS.white,
   },
   deliveryMinsText: {
-    fontSize: 30,
+    fontSize: 26,
     fontFamily: FONTS.extraBold,
     color: COLORS.white,
   },
   location: {
     color: COLORS.white,
-    fontSize: 11,
+    fontSize: 12,
     fontFamily: FONTS.semiBold,
   },
   currentLocationText: {

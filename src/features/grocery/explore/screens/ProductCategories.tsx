@@ -37,7 +37,7 @@ const ProductCategories = () => {
       try {
         setCategoriesLoading(true);
         const data = await getAllCategories();
-        // console.log('cats data', data);
+
         setCategories(data.categories);
         if (data && data?.categories?.length > 0) {
           setSelectedCategory(data.categories[0]);

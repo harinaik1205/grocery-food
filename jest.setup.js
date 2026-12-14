@@ -1,5 +1,9 @@
 // jest.setup.js
 
+jest.mock('react-native-worklets', () =>
+  require('react-native-worklets/src/mock'),
+);
+
 jest.mock('@react-native-community/geolocation', () => {
   const mockGeolocation = {
     setRNConfiguration: jest.fn(),
@@ -151,13 +155,4 @@ jest.mock('react-native-fbsdk-next', () => ({
   LoginManager: { logInWithPermissions: jest.fn() },
 }));
 
-jest.mock('react-native-reanimated', () => {
-  const { View } = require('react-native');
-  return {
-    __esModule: true,
-    default: { View },
-    useSharedValue: jest.fn(initial => ({ value: initial })),
-    useAnimatedStyle: jest.fn(callback => callback()),
-    interpolateColor: jest.fn(() => 'interpolated-color'),
-  };
-});
+require('react-native-reanimated').setUpTests();
