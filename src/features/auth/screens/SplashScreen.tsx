@@ -1,12 +1,15 @@
-import { Image, StyleSheet, Text, View } from 'react-native';
+import { Alert, Image, StyleSheet, Text, View } from 'react-native';
 import React, { useEffect } from 'react';
 import { COLORS } from '../../../shared/utils/constants';
 import { navigate, resetAndNavigate } from '../../../shared/utils/navigation';
-import { useAppSelector } from '../../../store/hooks';
+import { useAppDispatch, useAppSelector } from '../../../store/hooks';
+import { mmkvStorage } from '../../../shared/utils/storage';
+import { jwtDecode } from 'jwt-decode';
+import { refetchUser, refreshToken } from '../services/authServices';
+import { setUser } from '../store/authSlice';
 
 const SplashScreen = () => {
-  const isLoggedIn = useAppSelector(state => state.auth.isLoggedIn);
-
+  const dispatch = useAppDispatch();
   useEffect(() => {
     const timerId = setTimeout(() => {
       handleNavigation();
@@ -15,11 +18,45 @@ const SplashScreen = () => {
     return () => clearTimeout(timerId);
   }, []);
 
-  const handleNavigation = () => {
-    if (isLoggedIn) {
-      resetAndNavigate('vertical');
-    } else {
-      navigate('login');
+  const handleNavigation = async () => {
+    try {
+      const accessToken = await mmkvStorage.getItem('accessToken');
+      const refresh_token = await mmkvStorage.getItem('refreshToken');
+      console.log({ accessToken, refresh_token });
+      if (accessToken) {
+        const decodeAccessToken = jwtDecode(accessToken);
+        const decodeRefreshToken = jwtDecode(refresh_token);
+        console.log({ decodeAccessToken, decodeRefreshToken });
+        const currentTime = Date.now() / 1000;
+        if (decodeRefreshToken?.exp! < currentTime) {
+          console.log('refresh token exp');
+          resetAndNavigate('login');
+          Alert.alert('Session expired', 'Please login again');
+          return false;
+        }
+
+        if (decodeAccessToken.exp! < currentTime) {
+          console.log('access token exp');
+          try {
+            await refreshToken();
+            const data = await refetchUser();
+            dispatch(setUser(data));
+            resetAndNavigate('vertical');
+          } catch (error) {
+            console.log(error);
+            Alert.alert(String(error));
+            return false;
+          }
+        }
+
+        resetAndNavigate('vertical');
+        return;
+      } else {
+        resetAndNavigate('login');
+        return;
+      }
+    } catch (error) {
+      console.log(error);
     }
   };
 

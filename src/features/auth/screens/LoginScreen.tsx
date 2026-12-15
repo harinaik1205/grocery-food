@@ -143,6 +143,8 @@ const LoginScreen = () => {
       const response = await sendOtp(phoneNumber);
 
       const { accessToken, refreshToken, customer } = response;
+
+      console.log({ accessToken, refreshToken });
       mmkvStorage.setItem('accessToken', accessToken);
       mmkvStorage.setItem('refreshToken', refreshToken);
       dispatch(setUser(customer));

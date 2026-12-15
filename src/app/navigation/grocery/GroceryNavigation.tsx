@@ -10,6 +10,7 @@ import GroceryCartScreen from '../../../features/grocery/cart/screens/GroceryCar
 import FloatingCartPill from '../../../features/grocery/cart/components/FloatingCartPill';
 
 import { useAppSelector } from '../../../store/hooks';
+import { OrderSuccessScreen } from '../../../features/grocery';
 
 const Stack = createNativeStackNavigator();
 
@@ -43,6 +44,10 @@ const GroceryNavigation = () => {
         <Stack.Screen
           name={GROCERY_ROUTES.CART_SCREEN}
           component={GroceryCartScreen}
+        />
+        <Stack.Screen
+          name={GROCERY_ROUTES.ORDER_SUCCESS}
+          component={OrderSuccessScreen}
         />
       </Stack.Navigator>
       <FloatingCartPill
