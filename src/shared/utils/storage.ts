@@ -23,7 +23,7 @@ import { createMMKV } from 'react-native-mmkv';
 
 const storage = createMMKV();
 
-export const reduxStorage: Storage = {
+export const mmkvStorage: Storage = {
   setItem: (key, value) => {
     storage.set(key, value);
     return Promise.resolve(true);

@@ -1,5 +1,6 @@
 import {
   ActivityIndicator,
+  Alert,
   Image,
   Keyboard,
   StyleSheet,
@@ -35,6 +36,10 @@ import {
 } from 'react-native-nitro-google-signin';
 import Config from 'react-native-config';
 import { AccessToken, LoginManager } from 'react-native-fbsdk-next';
+import { useAppDispatch } from '../../../store/hooks';
+import { sendOtp } from '../services/authServices';
+import { mmkvStorage } from '../../../shared/utils/storage';
+import { setUser } from '../store/authSlice';
 
 GoogleOneTapSignIn.configure({
   webClientId: Config.WEB_CLIENT_ID!,
@@ -45,6 +50,8 @@ const LoginScreen = () => {
   const [isSendingOtp, setIsSendingOtp] = useState<boolean>(false);
   const [isGoogleAuthLoading, setIsGoogleAuthLoading] = useState(false);
   const [isFacebookAuthLoading, setIsFacebookAuthLoading] = useState(false);
+
+  const dispatch = useAppDispatch();
 
   useEffect(() => {
     if (phoneNumber.length === 10) {
@@ -130,6 +137,22 @@ const LoginScreen = () => {
     }
   }
 
+  const handleLogin = async () => {
+    if (phoneNumber.length !== 10) return;
+    try {
+      const response = await sendOtp(phoneNumber);
+
+      const { accessToken, refreshToken, customer } = response;
+      mmkvStorage.setItem('accessToken', accessToken);
+      mmkvStorage.setItem('refreshToken', refreshToken);
+      dispatch(setUser(customer));
+      resetAndNavigate('vertical');
+    } catch (error: any) {
+      console.log('login error', error);
+      Alert.alert('Login Failed', error.message || error);
+    }
+  };
+
   return (
     <View testID="login-screen" style={styles.container}>
       <SafeAreaView
@@ -211,7 +234,8 @@ const LoginScreen = () => {
           </View>
           <TouchableOpacity
             testID="continue-btn"
-            onPress={handleSignInWithPhoneNumber}
+            // onPress={handleSignInWithPhoneNumber}
+            onPress={handleLogin}
             disabled={isSendingOtp}
             style={[styles.continueButton, styles.button]}
           >

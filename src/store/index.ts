@@ -1,7 +1,7 @@
 import { configureStore } from '@reduxjs/toolkit';
 
 import { rootReducer as appReducer } from '../store/rootReducer';
-import { reduxStorage } from '../shared/utils/storage';
+import { mmkvStorage } from '../shared/utils/storage';
 import {
   FLUSH,
   PAUSE,
@@ -16,7 +16,7 @@ import { logout } from '../features/auth/store/authSlice';
 
 const persistConfig = {
   key: 'root',
-  storage: reduxStorage,
+  storage: mmkvStorage,
   whitelist: ['auth', 'groceryCart', 'permission', 'address'],
 };
 
