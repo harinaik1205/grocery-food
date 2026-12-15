@@ -24,9 +24,12 @@ import { GROCERY_COLOR_THEM } from '../../../../shared/utils/theme';
 import BillDetails from '../components/BillDetails';
 import ArrowButton from '../components/ArrowButton';
 import { hocStyles } from '../../../../shared/utils/styles';
-import { goBack } from '../../../../shared/utils/navigation';
+import { goBack, navigate } from '../../../../shared/utils/navigation';
 import { imageUrlToBase64 } from '../../../../shared/utils/helpers';
 import Share from 'react-native-share';
+import { createOrder } from '../services/orderServices';
+import { BRANCH_ID } from '../../../../services/config';
+import { GROCERY_ROUTES } from '../../../../app/navigation/grocery/routes';
 
 const ProductOrder = () => {
   const cart = useAppSelector(state => state.groceryCart.items);
@@ -38,6 +41,23 @@ const ProductOrder = () => {
   const totalPrice = useMemo(() => {
     return cart?.reduce((acc, cur) => acc + (cur.count ?? 0) * cur.price, 0);
   }, [cart]);
+
+  const handlePlaceOrder = async () => {
+    try {
+      const data = await createOrder({
+        items: cart,
+        totalPrice,
+        branch: BRANCH_ID,
+      });
+
+      if (!data) {
+        Alert.alert('Failed to place order');
+      }
+      navigate(GROCERY_ROUTES.ORDER_SUCCESS);
+    } catch (error: any) {
+      Alert.alert(error);
+    }
+  };
 
   const onShare = async () => {
     try {
@@ -158,7 +178,7 @@ const ProductOrder = () => {
                 loading={loading}
                 price={totalPrice}
                 title="Place Order"
-                onPress={() => {}}
+                onPress={handlePlaceOrder}
               />
             </View>
           </View>

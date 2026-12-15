@@ -32,6 +32,7 @@ const UniversalAdd: FC<Props> = ({ item, title, variant = 'default' }) => {
 
   return (
     <View
+      testID="UniversalAdd"
       style={[
         styles.container,
         variant === 'primary' && styles.addToCartBtn,
@@ -58,7 +59,7 @@ const UniversalAdd: FC<Props> = ({ item, title, variant = 'default' }) => {
         </Pressable>
       ) : (
         <View style={styles.counterContainer}>
-          <Pressable onPress={handleDecrement}>
+          <Pressable testID="icon-minus" onPress={handleDecrement}>
             <Icon name="minus" color={'#fff'} size={13} />
           </Pressable>
           <Text
@@ -68,7 +69,7 @@ const UniversalAdd: FC<Props> = ({ item, title, variant = 'default' }) => {
           >
             {count}
           </Text>
-          <Pressable onPress={handleAddToCart}>
+          <Pressable testID="icon-plus" onPress={handleAddToCart}>
             <Icon name="plus" color={'#fff'} size={13} />
           </Pressable>
         </View>

@@ -11,6 +11,7 @@ import { useNavigation } from '@react-navigation/native';
 import UniversalAdd from './UniversalAdd';
 import { GROCERY_COLOR_THEM } from '../../../../shared/utils/theme';
 import { COLORS, FONTS } from '../../../../shared/utils/constants';
+import { navigate } from '../../../../shared/utils/navigation';
 
 export const screenHeight: number = Dimensions.get('window').height;
 
@@ -22,19 +23,24 @@ interface ProductItemsProps {
 
 const ProductItem: FC<ProductItemsProps> = ({ item, index, style }) => {
   const isSecondColumn = index % 2 != 0;
-  const navigation = useNavigation<any>();
+  // const navigation = useNavigation<any>();
 
   return (
     <TouchableOpacity
+      testID="product-item-card"
       onPress={() =>
-        navigation.navigate('ProductDetails', {
+        navigate('ProductDetails', {
           productId: item?._id || item?.id,
         })
       }
       style={[styles.container, { marginRight: isSecondColumn ? 10 : 0 }]}
     >
       <View style={[styles.imageContainer, { ...style }]}>
-        <Image source={{ uri: item?.image }} style={styles.image} />
+        <Image
+          source={{ uri: item?.image }}
+          style={styles.image}
+          alt={`${item.name}-image`}
+        />
       </View>
 
       <View style={styles.content}>
