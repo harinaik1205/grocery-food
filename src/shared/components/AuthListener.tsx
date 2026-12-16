@@ -10,6 +10,7 @@ function AuthListener({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(getAuth(), firebaseUser => {
+      console.log('on auth state changed');
       if (firebaseUser) {
         console.log('AuthListener: User is logged in', firebaseUser);
         dispatch(
@@ -21,10 +22,9 @@ function AuthListener({ children }: { children: ReactNode }) {
             phoneNumber: firebaseUser.phoneNumber,
           }),
         );
-        resetAndNavigate('vertical');
       } else {
-        dispatch(logout());
-        resetAndNavigate('login');
+        // dispatch(logout());
+        // resetAndNavigate('login');
       }
       setInitializing(false);
     });

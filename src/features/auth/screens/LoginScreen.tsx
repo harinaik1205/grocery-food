@@ -144,7 +144,7 @@ const LoginScreen = () => {
 
       const { accessToken, refreshToken, customer } = response;
 
-      console.log({ accessToken, refreshToken });
+      console.log({ accessToken, refreshToken, customer });
       mmkvStorage.setItem('accessToken', accessToken);
       mmkvStorage.setItem('refreshToken', refreshToken);
       dispatch(setUser(customer));

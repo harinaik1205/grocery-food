@@ -9,7 +9,7 @@ export const appAxios = axios.create({
 });
 
 appAxios.interceptors.request.use(async config => {
-  const accessToken = await mmkvStorage.getItem('accressToken');
+  const accessToken = await mmkvStorage.getItem('accessToken');
   if (accessToken) {
     config.headers.Authorization = `Bearer ${accessToken}`;
   }
