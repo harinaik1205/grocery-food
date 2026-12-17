@@ -9,15 +9,16 @@ import { useAppSelector } from '../../../store/hooks';
 
 interface ProfileHeaderProps {
   title: string;
+  onPress?: () => void;
 }
 
-const ProfileHeader: FC<ProfileHeaderProps> = ({ title }) => {
+const ProfileHeader: FC<ProfileHeaderProps> = ({ title, onPress = goBack }) => {
   const insets = useSafeAreaInsets();
 
   return (
     <View style={[styles.header, { paddingTop: insets.top }]}>
       <View style={styles.titleRow}>
-        <Pressable style={styles.arrowLeftIcon} onPress={goBack}>
+        <Pressable style={styles.arrowLeftIcon} onPress={onPress}>
           <Lucide name="chevron-left" size={20} color={'#fff'} />
         </Pressable>
         <Text style={styles.profileText}>{title}</Text>

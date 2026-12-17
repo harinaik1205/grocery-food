@@ -7,6 +7,7 @@ import { GROCERY_COLOR_THEM } from '../../../shared/utils/theme';
 
 const ProfileDetails = () => {
   const user = useAppSelector(state => state.auth.user);
+  console.log('user', user);
   return (
     <View style={[styles.titleRow]}>
       <View style={styles.profileIcon}>

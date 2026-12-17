@@ -53,6 +53,9 @@ const ProductCategories = () => {
 
   useEffect(() => {
     // console.log(selectedCategory);
+    if (!selectedCategory?._id) {
+      return;
+    }
     fetchProducts();
   }, [selectedCategory]);
 
@@ -82,7 +85,6 @@ const ProductCategories = () => {
     }
   };
 
-  // console.log(selectedCategory);
   return (
     <View style={{ flex: 1 }}>
       <Header onShare={onShare} />

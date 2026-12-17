@@ -86,7 +86,9 @@ const AddAddressDetails = () => {
     isEdit ? selectedAddress.receiverName : '',
   );
   const [receiverPhone, setReceiverPhone] = useState(() =>
-    isEdit ? selectedAddress.receiverPhone : user?.phoneNumber.slice(3),
+    isEdit
+      ? selectedAddress.receiverPhone
+      : user?.phone ?? user?.phoneNumber?.slice(3),
   );
 
   const locationTitle =
@@ -98,7 +100,7 @@ const AddAddressDetails = () => {
     houseNo.trim().length > 0 &&
     building.trim().length > 0 &&
     receiverName.trim().length > 0 &&
-    receiverPhone.length === 10;
+    receiverPhone?.length === 10;
 
   const handleSave = () => {
     const payload = {

@@ -14,21 +14,34 @@ import Card from '../components/Card';
 import Ionicons from '@react-native-vector-icons/ionicons';
 import Divider from '../components/Divider';
 import Lucide from '@react-native-vector-icons/lucide';
-import { navigate } from '../../../shared/utils/navigation';
+import { navigate, resetAndNavigate } from '../../../shared/utils/navigation';
 import { PROFILE_ROUTES } from '../../../app/navigation/ProfileNavigation';
 import { getAuth, signOut } from '@react-native-firebase/auth';
 import { useAppDispatch } from '../../../store/hooks';
 import { logout } from '../../auth/store/authSlice';
+import { mmkvStorage } from '../../../shared/utils/storage';
+import { GROCERY_ROUTES } from '../../../app/navigation/grocery/routes';
 
 const ProfileScreen = () => {
   const dispatch = useAppDispatch();
   const handleLogout = () => {
-    signOut(getAuth());
+    // signOut(getAuth());
+
+    mmkvStorage.removeItem('accessToken');
+    mmkvStorage.removeItem('refreshToken');
     dispatch(logout());
+    resetAndNavigate('login');
   };
   return (
     <View style={{ flex: 1 }}>
-      <ProfileHeader />
+      <ProfileHeader
+        title="Profile"
+        onPress={() =>
+          navigate('vertical', {
+            screen: GROCERY_ROUTES.GROCERY_TABS,
+          })
+        }
+      />
       <ScrollView
         contentContainerStyle={{
           paddingBottom: 50,

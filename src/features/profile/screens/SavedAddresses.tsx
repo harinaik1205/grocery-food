@@ -126,7 +126,10 @@ const SavedAddresses = () => {
 
   return (
     <View style={styles.container}>
-      <ScreenHeader onBackPress={goBack} title="Saved addresses" />
+      <ScreenHeader
+        onBackPress={() => navigate(PROFILE_ROUTES.PROFILE)}
+        title="Saved addresses"
+      />
       <FlatList
         data={savedAddresses}
         keyExtractor={item => item.id}
