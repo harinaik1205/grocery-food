@@ -5,4 +5,5 @@ export const GROCERY_ROUTES = {
   PRODUCT_DETAILS_SCREEN: 'ProductDetails',
   CART_SCREEN: 'GroceryCart',
   ORDER_SUCCESS: 'OrderSuccess',
+  LIVE_TRACKING: 'LiveTracking',
 };

@@ -17,7 +17,7 @@ import Feather from '@react-native-vector-icons/feather';
 
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { useAppSelector } from '../../../../store/hooks';
+import { useAppDispatch, useAppSelector } from '../../../../store/hooks';
 import { FONTS } from '../../../../shared/utils/constants';
 import CartItemList from '../components/CartItemList';
 import { GROCERY_COLOR_THEM } from '../../../../shared/utils/theme';
@@ -30,9 +30,11 @@ import Share from 'react-native-share';
 import { createOrder } from '../services/orderServices';
 import { BRANCH_ID } from '../../../../services/config';
 import { GROCERY_ROUTES } from '../../../../app/navigation/grocery/routes';
+import { clearCart } from '../../../../store/slices/groceryCartSlice';
 
 const ProductOrder = () => {
   const cart = useAppSelector(state => state.groceryCart.items);
+  const dispatch = useAppDispatch();
 
   const insets = useSafeAreaInsets();
 
@@ -44,8 +46,17 @@ const ProductOrder = () => {
 
   const handlePlaceOrder = async () => {
     try {
+      const formattedData = cart.map(item => ({
+        id: item._id,
+        item: item._id,
+        count: item.count,
+      }));
+      if (formattedData.length === 0) {
+        Alert.alert('Add any items to place order');
+      }
+
       const data = await createOrder({
-        items: cart,
+        items: formattedData,
         totalPrice,
         branch: BRANCH_ID,
       });
@@ -53,7 +64,10 @@ const ProductOrder = () => {
       if (!data) {
         Alert.alert('Failed to place order');
       }
-      navigate(GROCERY_ROUTES.ORDER_SUCCESS);
+      dispatch(clearCart());
+      navigate(GROCERY_ROUTES.ORDER_SUCCESS, {
+        order: data,
+      });
     } catch (error: any) {
       Alert.alert(error);
     }
