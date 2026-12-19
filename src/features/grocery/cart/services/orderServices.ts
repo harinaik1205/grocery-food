@@ -8,18 +8,17 @@ interface CreateOrderPayload {
 }
 export const createOrder = async (payload: CreateOrderPayload) => {
   try {
-    const response = await appAxios.post(`${BASE_URL}/order`, payload);
+    const response = await appAxios.post('/order', payload);
     return response.data;
   } catch (error) {
+    console.log(error);
     throw new Error(error instanceof Error ? error.message : String(error));
   }
 };
 
 export const getOrders = async (userId: string) => {
   try {
-    const response = await appAxios.get(
-      `${BASE_URL}/order?customerId=${userId}`,
-    );
+    const response = await appAxios.get(`/order?customerId=${userId}`);
     return response.data;
   } catch (error) {
     throw new Error(error instanceof Error ? error.message : String(error));
@@ -28,7 +27,7 @@ export const getOrders = async (userId: string) => {
 
 export const getOrderById = async (orderId: string) => {
   try {
-    const response = await appAxios.get(`${BASE_URL}/order/${orderId}`);
+    const response = await appAxios.get(`/order/${orderId}`);
     return response.data;
   } catch (error) {
     throw new Error(error instanceof Error ? error.message : String(error));
