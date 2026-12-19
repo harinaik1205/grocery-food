@@ -9,8 +9,7 @@ import ProductDetails from '../../../features/grocery/explore/screens/ProductDet
 import GroceryCartScreen from '../../../features/grocery/cart/screens/GroceryCartScreen';
 import FloatingCartPill from '../../../features/grocery/cart/components/FloatingCartPill';
 
-import { useAppSelector } from '../../../store/hooks';
-import { OrderSuccessScreen } from '../../../features/grocery';
+import { LiveTracking, OrderSuccessScreen } from '../../../features/grocery';
 
 const Stack = createNativeStackNavigator();
 
@@ -23,7 +22,7 @@ const GroceryNavigation = () => {
         screenOptions={{
           headerShown: false,
         }}
-        initialRouteName="GroceryTabs"
+        initialRouteName={GROCERY_ROUTES.GROCERY_TABS}
         screenListeners={({ route }) => ({
           focus: () => setActiveRoute(route.name),
         })}
@@ -48,6 +47,10 @@ const GroceryNavigation = () => {
         <Stack.Screen
           name={GROCERY_ROUTES.ORDER_SUCCESS}
           component={OrderSuccessScreen}
+        />
+        <Stack.Screen
+          name={GROCERY_ROUTES.LIVE_TRACKING}
+          component={LiveTracking}
         />
       </Stack.Navigator>
       <FloatingCartPill

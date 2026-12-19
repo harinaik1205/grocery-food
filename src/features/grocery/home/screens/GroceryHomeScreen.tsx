@@ -14,6 +14,8 @@ import CustomCarousel from '../../../../shared/components/carousel/CustomCarouse
 import CategoriesList from '../components/categories/CategoriesList';
 
 import { useAppSelector } from '../../../../store/hooks';
+import { navigate } from '../../../../shared/utils/navigation';
+import { GROCERY_ROUTES } from '../../../../app/navigation/grocery/routes';
 
 const GroceryHomeScreen = () => {
   const scrollY = useSharedValue(0);
@@ -53,7 +55,10 @@ const GroceryHomeScreen = () => {
           /> */}
         </View>
 
-        {user && <Button title="Logout" onPress={() => signOut(auth)} />}
+        <Button
+          title="Live Tracking"
+          onPress={() => navigate(GROCERY_ROUTES.LIVE_TRACKING)}
+        />
 
         {user && <Text>{JSON.stringify(user)}</Text>}
         <View
