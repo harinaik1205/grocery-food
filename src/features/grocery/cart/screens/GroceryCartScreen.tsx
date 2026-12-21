@@ -31,6 +31,7 @@ import { createOrder } from '../services/orderServices';
 import { BRANCH_ID } from '../../../../services/config';
 import { GROCERY_ROUTES } from '../../../../app/navigation/grocery/routes';
 import { clearCart } from '../../../../store/slices/groceryCartSlice';
+import { setCurrentOrder } from '../../orders/store/orderSlice';
 
 const ProductOrder = () => {
   const cart = useAppSelector(state => state.groceryCart.items);
@@ -64,7 +65,9 @@ const ProductOrder = () => {
       if (!data) {
         Alert.alert('Failed to place order');
       }
+
       dispatch(clearCart());
+      dispatch(setCurrentOrder(data));
       navigate(GROCERY_ROUTES.ORDER_SUCCESS, {
         order: data,
       });

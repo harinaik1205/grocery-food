@@ -1,5 +1,6 @@
 import BillDetails from './live-tracking/BillDetails';
 import DeliveryDetails from './live-tracking/DeliveryDetails';
+import LiveMap from './live-tracking/LiveMap';
 import {
   DeliveryMarker,
   PickupMarker,
@@ -16,4 +17,5 @@ export {
   DeliveryDetails,
   BillDetails,
   OrderSummary,
+  LiveMap,
 };

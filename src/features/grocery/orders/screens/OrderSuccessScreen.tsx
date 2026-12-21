@@ -9,6 +9,7 @@ import HeroSection from '../components/order-success/HeroSection';
 import { GROCERY_ROUTES } from '../../../../app/navigation/grocery/routes';
 import OrderDetails from '../components/order-success/OrderDetails';
 import PrimaryButton from '../components/order-success/PrimaryButton';
+import { orderDetails } from '../../../../shared/data/dummyData';
 
 const OrderSuccessScreen = () => {
   const { params } = useRoute<OrderSuccessRoute>();
@@ -37,7 +38,11 @@ const OrderSuccessScreen = () => {
       <View style={[styles.footer, { paddingBottom: bottom + 12 }]}>
         <PrimaryButton
           title="Track order"
-          onPress={() => navigate(GROCERY_ROUTES.LIVE_TRACKING)}
+          onPress={() =>
+            navigate(GROCERY_ROUTES.LIVE_TRACKING, {
+              order: orderDetails,
+            })
+          }
         />
       </View>
     </View>

@@ -11,6 +11,7 @@ import {
   DeliveryDetails,
   DeliveryMarker,
   HeroButton,
+  LiveMap,
   PickupMarker,
 } from '../components';
 import {
@@ -23,93 +24,55 @@ import { screenHeight } from '../../../../shared/utils/scaling';
 import Lucide from '@react-native-vector-icons/lucide';
 import { FONTS } from '../../../../shared/utils/constants';
 import OrderSummary from '../components/live-tracking/OrderSummary';
+import { useAppDispatch, useAppSelector } from '../../../../store/hooks';
+import { appAxios } from '../../../../shared/services/apiInterceptors';
+import { getOrderById } from '../../cart/services/orderServices';
+import { setCurrentOrder } from '../store/orderSlice';
 
 const LiveTracking = () => {
-  const insets = useSafeAreaInsets();
-  const mapRef = useRef<MapView>(null);
-  const [routeCoords, setRouteCoords] = useState<LatLng[]>([]);
+  const currentOrder = useAppSelector(state => state.order.currentOrder);
+  const dispatch = useAppDispatch();
 
-  const { pickupLocation, deliveryLocation } = orderDetails;
-
-  const onClosePress = () => {
-    replace(GROCERY_ROUTES.GROCERY_TABS);
-  };
-
-  const initialCamera: Camera = {
-    center: pickupLocation,
-    pitch: 0,
-    heading: 0,
-    zoom: 15,
-    altitude: 1000,
-  };
-
-  // Fetch the road route
   useEffect(() => {
-    const controller = new AbortController();
-
-    getDirections(pickupLocation, deliveryLocation, controller.signal)
-      .then(route => setRouteCoords(route.coordinates))
-      .catch(error => {
-        if (error.name === 'AbortError') return;
-        console.warn('Directions failed, falling back to straight line', error);
-        setRouteCoords([pickupLocation, deliveryLocation]);
-      });
-
-    return () => controller.abort();
-  }, [pickupLocation, deliveryLocation]);
-
-  // Zoom the map so the whole route is visible
-  useEffect(() => {
-    if (routeCoords.length > 1) {
-      mapRef.current?.fitToCoordinates(routeCoords, {
-        edgePadding: { top: 80, right: 60, bottom: 60, left: 60 },
-        animated: true,
-      });
-    }
-  }, [routeCoords]);
+    const fetchOrderDetails = async () => {
+      try {
+        const data = await getOrderById(orderDetails?._id);
+        dispatch(setCurrentOrder(data));
+        console.log(data);
+      } catch (error) {
+        console.log(error);
+      }
+    };
+    fetchOrderDetails();
+  }, []);
 
   let msg = 'Packing your order';
   let time = 'Arriving in 10 minutes';
+
+  if (currentOrder?.status === 'confirmed') {
+    msg = 'Arriving soon';
+    time = 'Arriving in 8 minutes';
+  } else if (currentOrder?.status === 'arriving') {
+    msg = 'Order Picked Up';
+    time = 'Arrving in 6 miutes';
+  } else if (currentOrder?.status === 'delivered') {
+    msg = 'Order Delivered';
+    time = 'Fastest Delivery';
+  }
 
   return (
     <View style={{ flex: 1, backgroundColor: 'white' }}>
       <LiveHeader title={msg} secondTitle={time} />
       <ScrollView>
-        <View style={{ width: '100%', height: screenHeight * 0.35 }}>
-          <MapView
-            ref={mapRef}
-            style={StyleSheet.absoluteFill}
-            provider="google"
-            userInterfaceStyle="dark"
-            camera={initialCamera}
-            customMapStyle={customMapStyle}
-          >
-            {routeCoords.length > 0 && (
-              <>
-                {/* outline, gives the Google-style border */}
-                <Polyline
-                  coordinates={routeCoords}
-                  strokeColor="#FFFFFF"
-                  strokeWidth={8}
-                  lineCap="round"
-                  lineJoin="round"
-                />
-                <Polyline
-                  coordinates={routeCoords}
-                  strokeColor="#4285F4"
-                  strokeWidth={5}
-                  lineCap="round"
-                  lineJoin="round"
-                />
-              </>
-            )}
-            <PickupMarker coordinate={pickupLocation} />
-            <DeliveryMarker
-              coordinate={deliveryLocation}
-              etaLabel={`${12} min`}
-            />
-          </MapView>
-        </View>
+        {currentOrder?.pickupLocation && (
+          <LiveMap
+            pickupLocation={currentOrder.pickupLocation}
+            deliveryLocation={currentOrder?.deliveryLocation}
+            deliveryPersonLocation={currentOrder?.deliveryPersonLocation}
+            hasAccepted={currentOrder?.status === 'confirmed'}
+            hasPicked={currentOrder?.status === 'arriving'}
+          />
+        )}
         <View
           style={{
             flex: 1,
@@ -128,25 +91,25 @@ const LiveTracking = () => {
             </View>
             <View>
               <Text style={styles.deliveryPartnerName}>
-                {orderDetails?.deliveryPartner?.name ||
+                {currentOrder?.deliveryPartner?.name ||
                   'We will soon assign delivery partner'}
               </Text>
-              {orderDetails?.deliveryPartner && (
+              {currentOrder?.deliveryPartner && (
                 <Text style={styles.deliveryPartnerName}>
                   {orderDetails?.deliveryPartner?.phone ||
                     'We will soon assign delivery partner'}
                 </Text>
               )}
               <Text>
-                {orderDetails?.deliveryPartner
+                {currentOrder?.deliveryPartner
                   ? 'For Delivery instructions you can contact here'
                   : msg}
               </Text>
             </View>
           </View>
         </View>
-        <DeliveryDetails details={orderDetails?.customer} />
-        <OrderSummary order={orderDetails} />
+        <DeliveryDetails details={currentOrder?.customer} />
+        <OrderSummary order={currentOrder} />
       </ScrollView>
     </View>
   );

@@ -29,7 +29,7 @@ const ProductCategories = () => {
   const [categories, setCategories] = React.useState<any[]>([]);
   const [selectedCategory, setSelectedCategory] = React.useState<any>(null);
   const [products, setProducts] = useState<any[]>([]);
-  const [categoriesLoading, setCategoriesLoading] = useState<boolean>(false);
+  const [categoriesLoading, setCategoriesLoading] = useState<boolean>(true);
   const [productsLoading, setProductsLoading] = useState<boolean>(false);
 
   useEffect(() => {
@@ -90,7 +90,11 @@ const ProductCategories = () => {
       <Header onShare={onShare} />
       <View style={styles.content}>
         {categoriesLoading ? (
-          <ActivityIndicator size={'small'} color={GROCERY_COLOR_THEM.brand} />
+          <ActivityIndicator
+            testID="loading-indicator"
+            size={'small'}
+            color={GROCERY_COLOR_THEM.brand}
+          />
         ) : (
           <SideBar
             categories={categories}

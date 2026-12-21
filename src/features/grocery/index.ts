@@ -1,4 +1,7 @@
+//components
 import LiveTracking from './orders/screens/LiveTracking';
 import OrderSuccessScreen from './orders/screens/OrderSuccessScreen';
 
-export { OrderSuccessScreen, LiveTracking };
+import orderReducer from './orders/store/orderSlice';
+
+export { OrderSuccessScreen, LiveTracking, orderReducer };
