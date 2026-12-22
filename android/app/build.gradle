@@ -3,6 +3,7 @@ apply plugin: "org.jetbrains.kotlin.android"
 apply plugin: "com.facebook.react"
 
 apply plugin: 'com.google.gms.google-services' // &lt;- Add this line
+apply plugin: 'com.google.firebase.crashlytics'
 
 apply from: project(':react-native-config').projectDir.getPath() + "/dotenv.gradle"
 
@@ -118,13 +119,19 @@ android {
             minifyEnabled enableProguardInReleaseBuilds
             proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
             proguardFile "${rootProject.projectDir}/../node_modules/detox/android/detox/proguard-rules-app.pro"
+      
+      firebaseCrashlytics {
+        nativeSymbolUploadEnabled true
+        unstrippedNativeLibsDir 'build/intermediates/merged_native_libs/release/out/lib'
+      }
+      
         }
     }
     splits {
         abi {
             reset()
             enable true
-            universalApk false
+            universalApk true
             include "armeabi-v7a", "arm64-v8a", "x86", "x86_64"
         }
     }

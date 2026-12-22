@@ -40,6 +40,8 @@ import { useAppDispatch } from '../../../store/hooks';
 import { sendOtp } from '../services/authServices';
 import { mmkvStorage } from '../../../shared/utils/storage';
 import { setUser } from '../store/authSlice';
+import { recordError } from '@react-native-firebase/crashlytics';
+import { logError, reportError } from '../../../shared/utils/crashlyticUtils';
 
 GoogleOneTapSignIn.configure({
   webClientId: Config.WEB_CLIENT_ID!,
@@ -140,6 +142,7 @@ const LoginScreen = () => {
   const handleLogin = async () => {
     if (phoneNumber.length !== 10) return;
     try {
+      logError('user login...');
       const response = await sendOtp(phoneNumber);
 
       const { accessToken, refreshToken, customer } = response;
@@ -150,6 +153,9 @@ const LoginScreen = () => {
       dispatch(setUser(customer));
       resetAndNavigate('vertical');
     } catch (error: any) {
+      if (error instanceof Error) {
+        reportError(error, 'handle login error');
+      }
       console.log('login error', error);
       Alert.alert('Login Failed', error.message || error);
     }

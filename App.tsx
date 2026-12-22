@@ -7,7 +7,13 @@
 
 import { NewAppScreen } from '@react-native/new-app-screen';
 import { NavigationContainer } from '@react-navigation/native';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
+import {
+  Button,
+  StatusBar,
+  StyleSheet,
+  useColorScheme,
+  View,
+} from 'react-native';
 import {
   SafeAreaProvider,
   useSafeAreaInsets,
@@ -26,12 +32,31 @@ import AuthListener from './src/shared/components/AuthListener';
 import Geolocation from '@react-native-community/geolocation';
 import AskLocation from './src/shared/components/AskLocation';
 
+import {
+  getCrashlytics,
+  log,
+  crash,
+  recordError,
+} from '@react-native-firebase/crashlytics';
+import { getApp } from '@react-native-firebase/app';
+
 Geolocation.setRNConfiguration({
   skipPermissionRequests: false,
   authorizationLevel: 'always',
   enableBackgroundLocationUpdates: true,
   locationProvider: 'auto',
 });
+
+function readCrashlyticsInstance() {
+  const crashlytics = getCrashlytics();
+  const sameDefaultApp = getCrashlytics(getApp());
+  console.log('Default app name:', crashlytics.app.name);
+  console.log(
+    'Collection enabled:',
+    crashlytics.isCrashlyticsCollectionEnabled,
+  );
+  console.log('Same Instance for default app:', sameDefaultApp === crashlytics);
+}
 
 const linking = {
   prefixes: ['zesta://', 'https://grocery-delivery-app-deeplinking.vercel.app'],
@@ -52,6 +77,10 @@ const linking = {
 function App() {
   const isDarkMode = useColorScheme() === 'dark';
 
+  useEffect(() => {
+    readCrashlyticsInstance();
+  }, []);
+
   return (
     <SafeAreaProvider>
       <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
@@ -64,6 +93,13 @@ function App() {
               <AppWrapper>
                 <RootStack />
                 <AskLocation />
+                {/* <Button title="Test crash" onPress={() => crash(crashlytics)} />
+                <Button
+                  title="Test non-fatal error"
+                  onPress={() =>
+                    recordError(crashlytics, new Error('Test non-fatal'))
+                  }
+                /> */}
               </AppWrapper>
             </NavigationContainer>
           </AuthListener>
