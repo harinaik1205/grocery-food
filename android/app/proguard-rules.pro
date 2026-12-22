@@ -10,6 +10,9 @@
 # Add any project specific keep options here:
 
 
+# R8 (likely AGP 9 full mode) stripped the no-argument constructor of `WorkDatabase_Impl`, so WorkManager can't create its database and the app crashes at startup.
+-keep class * extends androidx.room.RoomDatabase { <init>(); }
+-keep class * extends androidx.work.InputMerger { <init>(); }
 
 -keep class com.facebook.hermes.unicode.** { *; }
 -keep class com.facebook.jni.** { *; }
