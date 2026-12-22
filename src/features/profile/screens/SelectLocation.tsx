@@ -3,17 +3,8 @@ import { StatusBar, StyleSheet, View } from 'react-native';
 import MapView, { type Region } from 'react-native-maps';
 import Geolocation from '@react-native-community/geolocation';
 
-import { RESULTS, type PermissionStatus } from 'react-native-permissions';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { GROCERY_COLOR_THEM } from '../../../shared/utils/theme';
-import { FONTS } from '../../../shared/utils/constants';
-import {
-  getCurrentCoordinates,
-  getPermissionErrorMessage,
-  LOCATION_UNAVAILABLE_MESSAGE,
-  reverseGeoCoding,
-} from '../../../shared/services/locationServices';
-import usePermissions from '../../../shared/hooks/usePermissions';
+import { reverseGeoCoding } from '../../../shared/services/locationServices';
 
 import {
   LocationLoader,
@@ -26,19 +17,12 @@ import { Coordinates } from '../../../shared/types';
 import PlacesModal from '../components/select-location/PlacesModal';
 import { navigate } from '../../../shared/utils/navigation';
 import { PROFILE_ROUTES } from '../../../app/navigation/ProfileNavigation';
-import { useAppSelector } from '../../../store/hooks';
 
 export type SelectedLocation = Coordinates & {
   address: string;
 };
 
-const FALLBACK_COORDINATES: Coordinates = {
-  latitude: 20.5937,
-  longitude: 78.9629,
-};
-
 export const STREET_LEVEL_DELTA = 0.005; // zoom used once we know where the user is
-const FALLBACK_DELTA = 10; // wide zoom used for the fallback view
 const RECENTER_ANIMATION_MS = 500;
 
 const toRegion = (

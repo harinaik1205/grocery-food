@@ -33,3 +33,5 @@ export const imageUrlToBase64 = async (url: string): Promise<string> => {
   const base64Data = dataUri.split(',')[1];
   return `data:${mimeType};base64,${base64Data}`;
 };
+
+export const formatPrice = (amount: number) => `₹${amount}`;

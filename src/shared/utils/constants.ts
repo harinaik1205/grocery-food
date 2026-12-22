@@ -335,3 +335,8 @@ export const productsList: ProductItemType[] = [
     quantity: '500 ml',
   },
 ];
+
+export const STATIC_ORDER_VALUES = {
+  paymentMethod: 'UPI',
+  deliveryFee: 25,
+};

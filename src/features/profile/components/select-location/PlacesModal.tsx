@@ -7,7 +7,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import React, { FC, useEffect, useState } from 'react';
+import React, { FC, useEffect, useRef, useState } from 'react';
 import { GROCERY_COLOR_THEM } from '../../../../shared/utils/theme';
 import Ionicons from '@react-native-vector-icons/ionicons';
 import CustomInput from '../../../../shared/components/CustomInput';
@@ -39,7 +39,10 @@ const PlacesModal: FC<PlacesModalProps> = ({
   const [suggestions, setSuggestions] = useState([]);
   const debouncedQuery = useDebounce(query.trim());
 
+  const stats = useRef({ keystrokes: 0, calls: 0 });
+
   const handleChange = (text: string) => {
+    stats.current.keystrokes++;
     setQuery(text);
   };
 
@@ -50,6 +53,8 @@ const PlacesModal: FC<PlacesModalProps> = ({
     }
     const fetchPlaceSuggetions = async () => {
       try {
+        stats.current.calls++;
+        console.log(stats.current);
         const data = await getPlacesAutoComplete(debouncedQuery);
         console.log(data);
         setSuggestions(data?.suggestions);
@@ -59,6 +64,7 @@ const PlacesModal: FC<PlacesModalProps> = ({
     };
     fetchPlaceSuggetions();
   }, [debouncedQuery]);
+  console.log();
 
   const handlePress = async (placeId: string, placeName?: string) => {
     try {

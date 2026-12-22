@@ -4,6 +4,7 @@ import groceryCartReducer from './slices/groceryCartSlice';
 import authReducer from '../features/auth/store/authSlice';
 import addressReducer from './slices/addressSlice';
 import permissionReducer from './slices/permissionSlice';
+import { orderReducer } from '../features/grocery';
 
 export const rootReducer = combineReducers({
   app: appReducer,
@@ -11,4 +12,5 @@ export const rootReducer = combineReducers({
   auth: authReducer,
   address: addressReducer,
   permission: permissionReducer,
+  order: orderReducer,
 });

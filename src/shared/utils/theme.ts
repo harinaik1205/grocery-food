@@ -34,8 +34,11 @@ export const GROCERY_COLOR_THEM = {
   ink: '#1F1A17',
   muted: '#6B625C',
   placeholder: '#757575',
+  disabled: '#9197a6',
   white: '#FFFFFF',
   border: '#D9CEC5',
   divider: '#E7DED6',
   overlay: 'rgba(255, 255, 255, 0.08)',
+  whiteAlpha20: 'rgba(255, 255, 255, 0.2)',
+  backgroundSecondary: '#f5f6fb',
 } as const;

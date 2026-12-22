@@ -17,7 +17,7 @@ import { logout } from '../features/auth/store/authSlice';
 const persistConfig = {
   key: 'root',
   storage: mmkvStorage,
-  whitelist: ['auth', 'groceryCart', 'permission', 'address'],
+  whitelist: ['auth', 'groceryCart', 'permission', 'address', 'order'],
 };
 
 const rootReducer: typeof appReducer = (state, action) => {
