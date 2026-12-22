@@ -156,3 +156,16 @@ jest.mock('react-native-fbsdk-next', () => ({
 }));
 
 require('react-native-reanimated').setUpTests();
+
+jest.mock('react-native-share', () => ({
+  __esModule: true,
+  default: {
+    open: jest.fn().mockResolvedValue({ success: true, message: '' }),
+    shareSingle: jest.fn().mockResolvedValue({ success: true, message: '' }),
+    isPackageInstalled: jest.fn().mockResolvedValue({
+      isInstalled: false,
+      message: 'Package is not Installed',
+    }),
+    Social: { EMAIL: 'email', WHATSAPP: 'whatsapp', INSTAGRAM: 'instagram' },
+  },
+}));
