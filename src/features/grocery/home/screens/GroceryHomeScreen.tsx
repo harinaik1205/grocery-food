@@ -16,6 +16,7 @@ import CategoriesList from '../components/categories/CategoriesList';
 import { useAppSelector } from '../../../../store/hooks';
 import { navigate } from '../../../../shared/utils/navigation';
 import { GROCERY_ROUTES } from '../../../../app/navigation/grocery/routes';
+import { withLiveStatus } from '../../orders/components';
 
 const GroceryHomeScreen = () => {
   const scrollY = useSharedValue(0);
@@ -75,7 +76,7 @@ const GroceryHomeScreen = () => {
   );
 };
 
-export default GroceryHomeScreen;
+export default withLiveStatus(GroceryHomeScreen);
 
 const styles = StyleSheet.create({
   appName: {
