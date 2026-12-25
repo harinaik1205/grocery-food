@@ -7,6 +7,7 @@ import {
   RiderMarker,
 } from './live-tracking/MapMarkers';
 import OrderSummary from './live-tracking/OrderSummary';
+import { withLiveStatus } from './live-tracking/withLiveStatus';
 import HeroButton from './order-success/HeroButton';
 
 export {
@@ -18,4 +19,5 @@ export {
   BillDetails,
   OrderSummary,
   LiveMap,
+  withLiveStatus,
 };

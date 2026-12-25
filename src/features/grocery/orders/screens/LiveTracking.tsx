@@ -36,9 +36,8 @@ const LiveTracking = () => {
   useEffect(() => {
     const fetchOrderDetails = async () => {
       try {
-        const data = await getOrderById(orderDetails?._id);
+        const data = await getOrderById(currentOrder?._id!);
         dispatch(setCurrentOrder(data));
-        console.log(data);
       } catch (error) {
         console.log(error);
       }
@@ -96,7 +95,7 @@ const LiveTracking = () => {
               </Text>
               {currentOrder?.deliveryPartner && (
                 <Text style={styles.deliveryPartnerName}>
-                  {orderDetails?.deliveryPartner?.phone ||
+                  {currentOrder?.deliveryPartner?.phone ||
                     'We will soon assign delivery partner'}
                 </Text>
               )}

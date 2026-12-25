@@ -18,15 +18,20 @@ interface LiveHeaderProps {
 const LiveHeader: FC<LiveHeaderProps> = ({ title, secondTitle }) => {
   const insets = useSafeAreaInsets();
   return (
-    <View style={[styles.headerContainer, { paddingTop: insets.top }]}>
+    <View
+      style={[styles.headerContainer, { paddingTop: insets.top + insets.top }]}
+    >
       <Pressable
         onPress={() => navigate(GROCERY_ROUTES.GROCERY_TABS)}
-        style={[styles.backButton, { top: insets.top }]}
+        style={[styles.backButton]}
       >
         <Lucide name="chevron-left" size={16} color={'#fff'} />
       </Pressable>
-      <Text style={styles.title}>{title}</Text>
-      {secondTitle && <Text style={styles.subTitle}>{secondTitle}</Text>}
+      <View style={{ flex: 1, alignItems: 'center' }}>
+        <Text style={styles.title}>{title}</Text>
+        {secondTitle && <Text style={styles.subTitle}>{secondTitle}</Text>}
+      </View>
+      <View style={{ width: 45 }} />
     </View>
   );
 };
@@ -35,13 +40,13 @@ export default LiveHeader;
 
 const styles = StyleSheet.create({
   headerContainer: {
-    justifyContent: 'center',
+    flexDirection: 'row',
     alignItems: 'center',
     paddingVertical: 10,
     backgroundColor: GROCERY_COLOR_THEM.brand,
   },
   backButton: {
-    position: 'absolute',
+    // position: 'absolute',
     left: 20,
 
     height: 40,

@@ -39,6 +39,7 @@ const LiveMap: FC<LiveMapProps> = ({
     let origin = pickupLocation;
 
     if (deliveryPersonLocation) {
+      console.log('delivery person coords');
       origin = deliveryPersonLocation;
     }
 
@@ -79,26 +80,28 @@ const LiveMap: FC<LiveMapProps> = ({
             <Polyline
               coordinates={routeCoords}
               strokeColor="#FFFFFF"
-              strokeWidth={8}
+              strokeWidth={2}
               lineCap="round"
               lineJoin="round"
             />
             <Polyline
               coordinates={routeCoords}
               strokeColor="#4285F4"
-              strokeWidth={5}
+              strokeWidth={2}
               lineCap="round"
               lineJoin="round"
             />
           </>
         )}
-        <PickupMarker coordinate={pickupLocation} />
         {!deliveryPersonLocation && (
+          <PickupMarker coordinate={pickupLocation} />
+        )}
+        {
           <DeliveryMarker
             coordinate={deliveryLocation}
             etaLabel={`${12} min`}
           />
-        )}
+        }
         {deliveryPersonLocation && (
           <RiderMarker coordinate={deliveryPersonLocation} />
         )}

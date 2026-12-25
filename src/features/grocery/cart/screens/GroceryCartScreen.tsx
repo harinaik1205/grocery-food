@@ -66,6 +66,8 @@ const ProductOrder = () => {
         Alert.alert('Failed to place order');
       }
 
+      console.log('create order response', data);
+
       dispatch(clearCart());
       dispatch(setCurrentOrder(data));
       navigate(GROCERY_ROUTES.ORDER_SUCCESS, {
