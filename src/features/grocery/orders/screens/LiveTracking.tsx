@@ -28,6 +28,8 @@ import { useAppDispatch, useAppSelector } from '../../../../store/hooks';
 import { appAxios } from '../../../../shared/services/apiInterceptors';
 import { getOrderById } from '../../cart/services/orderServices';
 import { setCurrentOrder } from '../store/orderSlice';
+import { io } from 'socket.io-client';
+import { SOCKET_URL } from '../../../../services/config';
 
 const LiveTracking = () => {
   const currentOrder = useAppSelector(state => state.order.currentOrder);
@@ -44,6 +46,32 @@ const LiveTracking = () => {
       }
     };
     fetchOrderDetails();
+
+    if (currentOrder) {
+      const socket = io(SOCKET_URL, {
+        transports: ['websocket'],
+        withCredentials: true,
+      });
+      // client-side
+      socket.on('connect', () => {
+        console.log(socket.id); // x8WIv7-mJelg7on_ALbx
+      });
+
+      socket.emit('joinRoom', currentOrder?._id);
+
+      socket.on('liveTrackingUpdates', updatedOrder => {
+        fetchOrderDetails();
+        console.log('RECEIVING LIVE UPDATES');
+      });
+      socket.on('orderConfirmed', confirmOrder => {
+        fetchOrderDetails();
+        console.log('ORDER CONFIRMATION LIVE UPDATES');
+      });
+
+      return () => {
+        socket.disconnect();
+      };
+    }
   }, []);
 
   let msg = 'Packing your order';

@@ -1,4 +1,4 @@
-import React, { FC } from 'react';
+import React, { FC, useEffect } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useAppDispatch, useAppSelector } from '../../../../../store/hooks';
 import { COLORS, FONTS } from '../../../../../shared/utils/constants';
@@ -12,7 +12,6 @@ export const withLiveStatus = <P extends object>(
 ) => {
   const WithLiveStatusComponent: FC<P> = props => {
     const { currentOrder } = useAppSelector(state => state.order);
-    const dispatch = useAppDispatch();
 
     let msg = 'Packing your order';
     let time = '10';
@@ -25,7 +24,7 @@ export const withLiveStatus = <P extends object>(
       time = '6';
     } else if (currentOrder?.status === 'delivered') {
       msg = 'Order Delivered';
-      time = 'Fastest Delivery';
+      time = '0';
     }
 
     const handleNavigate = () => {
