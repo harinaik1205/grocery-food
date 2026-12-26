@@ -64,6 +64,10 @@ const LiveMap: FC<LiveMapProps> = ({
     }
   }, [routeCoords]);
 
+  console.log('dpl->', deliveryPersonLocation);
+  console.log('hasAccepted', hasAccepted);
+  console.log('hasPicked', hasPicked);
+
   return (
     <View style={{ width: '100%', height: screenHeight * 0.35 }}>
       <MapView
@@ -93,17 +97,13 @@ const LiveMap: FC<LiveMapProps> = ({
             />
           </>
         )}
-        {!deliveryPersonLocation && (
-          <PickupMarker coordinate={pickupLocation} />
-        )}
-        {
-          <DeliveryMarker
-            coordinate={deliveryLocation}
-            etaLabel={`${12} min`}
-          />
-        }
-        {deliveryPersonLocation && (
+
+        <DeliveryMarker coordinate={deliveryLocation} etaLabel={`${12} min`} />
+
+        {deliveryPersonLocation && (hasAccepted || hasPicked) ? (
           <RiderMarker coordinate={deliveryPersonLocation} />
+        ) : (
+          <PickupMarker coordinate={pickupLocation} />
         )}
       </MapView>
     </View>

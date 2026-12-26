@@ -37,6 +37,7 @@ const LiveTracking = () => {
     const fetchOrderDetails = async () => {
       try {
         const data = await getOrderById(currentOrder?._id!);
+
         dispatch(setCurrentOrder(data));
       } catch (error) {
         console.log(error);
@@ -58,6 +59,8 @@ const LiveTracking = () => {
     msg = 'Order Delivered';
     time = 'Fastest Delivery';
   }
+
+  console.log('curOrder', currentOrder);
 
   return (
     <View style={{ flex: 1, backgroundColor: 'white' }}>

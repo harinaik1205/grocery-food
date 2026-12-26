@@ -18,9 +18,7 @@ interface LiveHeaderProps {
 const LiveHeader: FC<LiveHeaderProps> = ({ title, secondTitle }) => {
   const insets = useSafeAreaInsets();
   return (
-    <View
-      style={[styles.headerContainer, { paddingTop: insets.top + insets.top }]}
-    >
+    <View style={[styles.headerContainer, { paddingTop: insets.top }]}>
       <Pressable
         onPress={() => navigate(GROCERY_ROUTES.GROCERY_TABS)}
         style={[styles.backButton]}
