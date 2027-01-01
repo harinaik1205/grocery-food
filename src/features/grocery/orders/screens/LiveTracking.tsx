@@ -39,8 +39,11 @@ const LiveTracking = () => {
     const fetchOrderDetails = async () => {
       try {
         const data = await getOrderById(currentOrder?._id!);
-
-        dispatch(setCurrentOrder(data));
+        if (data?.status === 'delivered') {
+          dispatch(setCurrentOrder(null));
+        } else {
+          dispatch(setCurrentOrder(data));
+        }
       } catch (error) {
         console.log(error);
       }
@@ -60,8 +63,8 @@ const LiveTracking = () => {
       socket.emit('joinRoom', currentOrder?._id);
 
       socket.on('liveTrackingUpdates', updatedOrder => {
-        fetchOrderDetails();
         console.log('RECEIVING LIVE UPDATES');
+        fetchOrderDetails();
       });
       socket.on('orderConfirmed', confirmOrder => {
         fetchOrderDetails();
@@ -78,7 +81,7 @@ const LiveTracking = () => {
   let time = 'Arriving in 10 minutes';
 
   if (currentOrder?.status === 'confirmed') {
-    msg = 'Arriving soon';
+    msg = 'Order Confirmed';
     time = 'Arriving in 8 minutes';
   } else if (currentOrder?.status === 'arriving') {
     msg = 'Order Picked Up';
@@ -88,8 +91,6 @@ const LiveTracking = () => {
     time = 'Fastest Delivery';
   }
 
-  console.log('curOrder', currentOrder);
-
   return (
     <View style={{ flex: 1, backgroundColor: 'white' }}>
       <LiveHeader title={msg} secondTitle={time} />
@@ -97,7 +98,7 @@ const LiveTracking = () => {
         {currentOrder?.pickupLocation && (
           <LiveMap
             pickupLocation={currentOrder.pickupLocation}
-            deliveryLocation={currentOrder?.deliveryLocation}
+            deliveryLocation={currentOrder?.customer?.liveLocation}
             deliveryPersonLocation={currentOrder?.deliveryPersonLocation}
             hasAccepted={currentOrder?.status === 'confirmed'}
             hasPicked={currentOrder?.status === 'arriving'}

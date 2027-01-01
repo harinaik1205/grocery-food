@@ -56,12 +56,6 @@ const GroceryHomeScreen = () => {
           /> */}
         </View>
 
-        <Button
-          title="Live Tracking"
-          onPress={() => navigate(GROCERY_ROUTES.LIVE_TRACKING)}
-        />
-
-        {user && <Text>{JSON.stringify(user)}</Text>}
         <View
           style={{
             backgroundColor: '#EDE3DB',

@@ -36,6 +36,7 @@ import { setCurrentOrder } from '../../orders/store/orderSlice';
 const ProductOrder = () => {
   const cart = useAppSelector(state => state.groceryCart.items);
   const dispatch = useAppDispatch();
+  const defaultAddress = useAppSelector(state => state.address.defaultAddress);
 
   const insets = useSafeAreaInsets();
 
@@ -168,7 +169,7 @@ const ProductOrder = () => {
                   Delivering to Home
                 </Text>
                 <Text numberOfLines={2} style={{ opacity: 0.6 }}>
-                  {/* {user?.address} */}
+                  {defaultAddress?.address}
                 </Text>
               </View>
             </View>
