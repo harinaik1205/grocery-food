@@ -33,12 +33,19 @@ import Geolocation from '@react-native-community/geolocation';
 import AskLocation from './src/shared/components/AskLocation';
 
 import {
+  getMessaging,
+  onRegistered,
+  register,
+} from '@react-native-firebase/messaging';
+
+import {
   getCrashlytics,
   log,
   crash,
   recordError,
 } from '@react-native-firebase/crashlytics';
 import { getApp } from '@react-native-firebase/app';
+import { registerDeviceForPushNotifications } from './src/services/notification';
 
 Geolocation.setRNConfiguration({
   skipPermissionRequests: false,
@@ -78,7 +85,20 @@ function App() {
   const isDarkMode = useColorScheme() === 'dark';
 
   useEffect(() => {
+    const messaging = getMessaging();
+    const unsubscribe = onRegistered(messaging, async installationId => {
+      console.log('Registered with FID:', installationId);
+      await registerDeviceForPushNotifications(installationId);
+    });
+
+    register(messaging)
+      .then(res => console.log('Registered for push notifications:', res))
+      .catch(err =>
+        console.error('Error registering for push notifications:', err),
+      );
+
     readCrashlyticsInstance();
+    return () => unsubscribe();
   }, []);
 
   return (
